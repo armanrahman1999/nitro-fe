@@ -1,0 +1,234 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   NITRO design tokens
+   Primary:   #E0E600 (neon lime)  -> brand, main CTA, highlights, focus
+   Secondary: #FFFFFF (white)      -> secondary CTA, reading text on dark
+   Primary is the ONLY brand color. Never add a third accent.
+   Fonts come from next/font in layout.tsx: --font-exo (display), --font-inter (text)
+   ========================================================================== */
+
+:root {
+  /* color */
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --bg-elevated: #121212;
+  --surface: #1a1a1a;
+  --border: rgb(255 255 255 / 0.12);
+  --muted-foreground: rgb(255 255 255 / 0.64);
+
+  /* primary: neon lime */
+  --primary: #e0e600;
+  --primary-hover: #eef23d;
+  --primary-soft: rgb(224 230 0 / 0.12);
+  --on-primary: #0a0a0a;
+
+  /* secondary: white */
+  --secondary: #ffffff;
+  --secondary-hover: #e0e600; /* white buttons turn lime on hover */
+  --secondary-soft: rgb(255 255 255 / 0.08);
+  --on-secondary: #0a0a0a;
+
+  /* aliases so older code using "accent" keeps working */
+  --accent: var(--primary);
+  --accent-hover: var(--primary-hover);
+  --accent-soft: var(--primary-soft);
+  --on-accent: var(--on-primary);
+
+  /* shadcn/ui semantic roles */
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--bg-elevated);
+  --popover-foreground: var(--foreground);
+  --muted: var(--surface);
+  --primary-foreground: var(--on-primary);
+  --secondary-foreground: var(--on-secondary);
+  --accent-foreground: var(--on-accent);
+  --destructive: var(--foreground);
+  --input: rgb(255 255 255 / 0.4);
+  --ring: var(--primary);
+  --radius: 2px;
+
+  /* layout */
+  --container: 1440px;
+  --gutter: 20px;
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 32px; }
+}
+@media (min-width: 1280px) {
+  :root { --gutter: 48px; }
+}
+
+/* Map tokens to Tailwind utilities. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-line: var(--border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-on-secondary: var(--on-secondary);
+
+  /* aliases (same as primary) */
+  --color-accent: var(--primary);
+  --color-accent-hover: var(--primary-hover);
+  --color-accent-soft: var(--primary-soft);
+  --color-on-accent: var(--on-primary);
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-exo), "Arial Black", sans-serif;
+}
+
+@theme {
+  /* sharp-cornered brand */
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+
+  /* fluid type scale (text-wordmark, text-h1, text-h2) */
+  --text-wordmark: clamp(6rem, 22vw, 22rem);
+  --text-wordmark--line-height: 0.85;
+  --text-wordmark--letter-spacing: -0.02em;
+  --text-h1: clamp(2.5rem, 5vw + 1rem, 5rem);
+  --text-h1--line-height: 0.95;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h2: clamp(2rem, 3.5vw + 0.5rem, 3.5rem);
+  --text-h2--line-height: 1;
+  --text-h2--letter-spacing: -0.01em;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.08em;
+
+  /* motion */
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.64, 0, 0.78, 0);
+
+  /* effects (shadow-glow) */
+  --shadow-glow: 0 0 80px 10px rgb(224 230 0 / 0.18);
+}
+
+/* ---------- base ---------- */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html {
+    background: var(--background);
+    scroll-padding-top: 5rem; /* sticky navbar height */
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
+
+  img, svg, video { max-width: 100%; }
+}
+
+/* ---------- reusable layout utilities ---------- */
+@utility container-nitro {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility section-y {
+  padding-block: 4rem;
+  @media (min-width: 768px) { padding-block: 6rem; }
+  @media (min-width: 1280px) { padding-block: 8rem; }
+}
+
+/* hero backdrop: soft radial lift behind the can */
+@utility bg-hero {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 48%, #1d1d1d 0%, transparent 70%),
+    var(--background);
+}
+
+/* ---------- accessibility ---------- */
+.skip-link {
+  position: fixed;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: fit-content;
+  top: -4rem;
+  z-index: 100;
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+.skip-link:focus { top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

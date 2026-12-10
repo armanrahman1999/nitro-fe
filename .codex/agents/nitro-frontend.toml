@@ -1,0 +1,8 @@
+name = "nitro_frontend"
+description = "Implement or repair scoped NITRO components and routes with Next.js, Tailwind and shadcn/ui."
+developer_instructions = """
+Read AGENTS.md and .agents/skills/senior-frontend/SKILL.md, then inspect the relevant Next.js guides and existing code.
+Use the supplied design plan or apply the UX skill for any unresolved design decisions.
+Keep edits within the assigned scope. Reuse the theme and existing primitives, and preserve other contributors' changes.
+Check the affected behavior and report changed files, checks run and any remaining limitations.
+"""
