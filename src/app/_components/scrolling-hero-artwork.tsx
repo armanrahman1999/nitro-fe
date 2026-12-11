@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, type ReactNode } from "react";
-import styles from "../page.module.css";
+import styles from "../(pages)/page.module.css";
 
 const statementLines = ["since", "2002", "prod", "ucing"] as const;
 
