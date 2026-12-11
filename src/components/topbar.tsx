@@ -56,7 +56,7 @@ function Navigation({ mobile = false }: { mobile?: boolean }) {
 
 export function Topbar() {
   return (
-    <header className="absolute inset-x-0 top-5 z-30 md:top-8">
+    <header className="fixed inset-x-0 top-5 z-30 md:top-8">
       <div className={`${styles.bar} mx-auto flex items-center justify-between`}>
         <Link
           href="/"

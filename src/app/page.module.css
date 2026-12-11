@@ -1,7 +1,77 @@
+.scrollStage {
+  position: relative;
+  height: 180svh;
+}
+
+.scene {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  --can-scale: 1;
+  --can-shift-x: 0%;
+  --can-shift-y: 0px;
+  --photo-opacity: 0;
+  --photo-shift: -6%;
+  --wordmark-opacity: 1;
+  --details-opacity: 1;
+  --details-shift: 0px;
+}
+
+.backdrop {
+  position: absolute;
+  top: 11.3svh;
+  left: clamp(20px, 3.33vw, 64px);
+  width: min(46vw, 884px, 81.85svh);
+  aspect-ratio: 884 / 920;
+  overflow: hidden;
+  border-radius: 40px;
+  opacity: var(--photo-opacity);
+  transform: translate3d(var(--photo-shift), 0, 0);
+  will-change: opacity, transform;
+}
+
+.backdropImage {
+  object-fit: cover;
+}
+
+.history {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: clamp(0px, 65.52vw, 1258px);
+  right: auto;
+  width: min(31.3vw, 594px);
+  height: 3.72em;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--primary);
+  font-family: "Sakana", var(--font-display), sans-serif;
+  font-size: clamp(2.5rem, 9.635vw, 185px);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.58;
+  text-transform: uppercase;
+  transform: translateY(-50%);
+}
+
+.historyLine {
+  display: block;
+}
+
+.scene[data-scroll-ready="true"] .historyLine {
+  opacity: var(--line-opacity, 0);
+  transform: translateY(var(--line-shift, 28px));
+  will-change: opacity, transform;
+}
+
 .artwork {
   position: relative;
   /* 80px side insets on the 1920px artboard. Let the mark sit lower on tall screens. */
-  width: min(91.6667%, 1760px);
+  width: min(92.4%, 1760px);
   aspect-ratio: 1760 / 909;
   margin-inline: auto;
   margin-top: max(-13px, calc(45svh - min(26.6vw, 511px)));
@@ -18,6 +88,7 @@
     var(--wordmark-shade),
     var(--primary)
   );
+  opacity: var(--wordmark-opacity);
 }
 
 .can {
@@ -27,15 +98,25 @@
   top: calc(331 / 909 * 100%);
   width: calc(1090 / 1760 * 100%);
   height: auto;
+  transform: translate3d(var(--can-shift-x), var(--can-shift-y), 0)
+    scale(var(--can-scale)) scaleY(0.954);
+  transform-origin: center;
+  will-change: transform;
 }
 
 .details {
+  position: absolute;
+  z-index: 4;
+  bottom: max(20px, 4svh);
+  left: 50%;
   display: grid;
   justify-items: center;
   align-items: start;
   gap: 1.5rem;
   width: min(90.9%, 1744px, 100% - 2 * var(--gutter));
-  margin-inline: auto;
+  opacity: var(--details-opacity);
+  transform: translate3d(-50%, var(--details-shift), 0);
+  will-change: opacity, transform;
 }
 
 .copy {
@@ -71,7 +152,6 @@
   .details {
     grid-template-columns: 1fr 345px 1fr;
     justify-items: start;
-    margin-top: -4px;
   }
 
   .actions {
@@ -82,6 +162,17 @@
     justify-self: end;
     margin-top: 2px;
     margin-right: -1px;
+  }
+}
+
+@media (max-width: 640px) {
+  .backdrop {
+    width: min(75vw, 81.85svh);
+  }
+
+  .history {
+    right: 20px;
+    left: auto;
   }
 }
 
