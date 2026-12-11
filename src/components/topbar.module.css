@@ -1,7 +1,12 @@
+.header {
+  height: var(--topbar-height);
+}
+
 .bar {
   /* The topbar uses the wider 1920px artboard, independent of section gutters. */
   width: min(90.9%, 1745px);
   max-width: calc(100% - 2 * var(--gutter));
+  height: 100%;
   font-size: clamp(0.875rem, 0.84vw, 1rem);
 }
 
