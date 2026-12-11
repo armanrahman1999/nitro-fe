@@ -8,64 +8,83 @@
   top: 0;
   height: 100svh;
   overflow: hidden;
-  --can-scale: 1;
-  --can-shift-x: 0%;
-  --can-shift-y: 0px;
-  --photo-opacity: 0;
-  --photo-shift: -6%;
-  --wordmark-opacity: 1;
-  --details-opacity: 1;
-  --details-shift: 0px;
+  isolation: isolate;
+  --progress: 0;
+  background: radial-gradient(ellipse 54% 65% at 50% 48%, #222, #000);
+}
+
+/* The can and lettering share the transition's 912 × 457 coordinate space. */
+.composition {
+  --available-height: calc(100svh - var(--topbar-height));
+  position: absolute;
+  width: min(100%, calc(var(--available-height) * 912 / 457));
+  aspect-ratio: 912 / 457;
+  left: 50%;
+  top: calc(var(--topbar-height) + var(--available-height) / 2);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .backdrop {
   position: absolute;
-  top: 11.3svh;
-  left: clamp(20px, 3.33vw, 64px);
-  width: min(46vw, 884px, 81.85svh);
   aspect-ratio: 884 / 920;
   overflow: hidden;
-  border-radius: 40px;
-  opacity: var(--photo-opacity);
-  transform: translate3d(var(--photo-shift), 0, 0);
-  will-change: opacity, transform;
+  border-radius: calc(100% * 40 / 884) / calc(100% * 40 / 920);
+  opacity: var(--progress);
+  transform: translateX(calc((var(--progress) - 1) * 6%));
+}
+
+@media (aspect-ratio > 1/1) {
+  /* Anchor the photo directly to the 1920px artboard. */
+  .photoLayer {
+    display: contents;
+  }
+
+  .backdrop {
+    --photo-top: max(var(--topbar-height), calc(100vw * 122 / 1920));
+    top: var(--photo-top);
+    left: calc(100% * 64 / 1920);
+    width: min(calc(100% * 884 / 1920), calc((100svh - var(--photo-top)) * 884 / 958));
+  }
 }
 
 .backdropImage {
   object-fit: cover;
+  filter: grayscale(1);
+}
+
+.canTarget {
+  position: absolute;
+  left: 5%;
+  top: 20.8%;
+  width: 96.3%;
+  aspect-ratio: 1090 / 433;
+}
+
+.foreground {
+  z-index: 3;
 }
 
 .history {
   position: absolute;
-  z-index: 3;
-  top: 50%;
-  left: clamp(0px, 65.52vw, 1258px);
-  right: auto;
-  width: min(31.3vw, 594px);
-  height: 3.72em;
+  top: 14.44%;
+  left: 65.13%;
+  width: 30.7%;
+  aspect-ratio: 280 / 316;
   margin: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   color: var(--primary);
-  font-family: "Sakana", var(--font-display), sans-serif;
-  font-size: clamp(2.5rem, 9.635vw, 185px);
-  font-style: italic;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 0.58;
-  text-transform: uppercase;
-  transform: translateY(-50%);
 }
 
 .historyLine {
   display: block;
-}
-
-.scene[data-scroll-ready="true"] .historyLine {
+  width: 100%;
+  height: auto;
+  fill: currentColor;
   opacity: var(--line-opacity, 0);
-  transform: translateY(var(--line-shift, 28px));
-  will-change: opacity, transform;
+  transform: translateY(calc((1 - var(--line-opacity, 0)) * 28px));
 }
 
 .artwork {
@@ -88,7 +107,7 @@
     var(--wordmark-shade),
     var(--primary)
   );
-  opacity: var(--wordmark-opacity);
+  opacity: max(0, calc(1 - 2 * var(--progress)));
 }
 
 .can {
@@ -98,8 +117,9 @@
   top: calc(331 / 909 * 100%);
   width: calc(1090 / 1760 * 100%);
   height: auto;
-  transform: translate3d(var(--can-shift-x), var(--can-shift-y), 0)
-    scale(var(--can-scale)) scaleY(0.954);
+  transform: translate3d(calc(var(--progress) * var(--travel-x, 0px)), calc(var(--progress) * var(--travel-y, 0px)), 0)
+    scale(calc(1 + var(--progress) * var(--scale-gain, 0)))
+    scaleY(calc(0.954 + var(--progress) * 0.046));
   transform-origin: center;
   will-change: transform;
 }
@@ -114,8 +134,8 @@
   align-items: start;
   gap: 1.5rem;
   width: min(90.9%, 1744px, 100% - 2 * var(--gutter));
-  opacity: var(--details-opacity);
-  transform: translate3d(-50%, var(--details-shift), 0);
+  opacity: var(--details-opacity, 1);
+  transform: translate3d(-50%, calc(24px * var(--progress)), 0);
   will-change: opacity, transform;
 }
 
@@ -165,14 +185,34 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-aspect-ratio: 1/1) {
+  .composition {
+    width: min(100%, calc(var(--available-height) * 4 / 5));
+    aspect-ratio: 4 / 5;
+  }
+
   .backdrop {
-    width: min(75vw, 81.85svh);
+    left: 3%;
+    top: 9%;
+    width: 68%;
+  }
+
+  .canTarget {
+    left: -2%;
+    top: 36%;
+    width: 110%;
   }
 
   .history {
-    right: 20px;
-    left: auto;
+    top: 50%;
+    left: 51%;
+    width: 46%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop, .historyLine {
+    transform: none;
   }
 }
 

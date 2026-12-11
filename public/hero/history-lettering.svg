@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64">
+  <!-- Outlined display lettering for the four lines of the scroll statement. -->
+  <defs>
+    <path id="s" d="M0 64l8-13h30c5 0 7-2 7-6 0-4-2-6-7-6H21C8 39 1 33 1 21 1 7 8 0 21 0h35l-8 13H24c-5 0-7 2-7 7 0 4 2 6 7 6h17c13 0 20 6 20 18 0 13-7 20-21 20Z"/>
+    <path id="i" d="M0 0h16v3L0 17Zm0 22L16 8v56H0Z"/>
+    <path id="n" d="M0 64V0h16l31 43V0h16v64H47L16 21v43Z"/>
+    <path id="c" d="M53 0l-8 13H26c-7 0-10 4-10 10v18c0 7 3 10 10 10h19l9 13H22C8 64 0 56 0 42V22C0 8 8 0 22 0Z"/>
+    <path id="e" d="M0 0h49v13H16v13h31L35 39H16v12h34v13H0Z"/>
+    <path id="two" d="M0 0h37c13 0 19 6 19 18 0 13-7 20-20 20H25c-5 0-8 3-8 8v5h34l7 13H0V45c0-13 8-20 21-20h11c6 0 9-2 9-7 0-4-3-5-7-5H8Z"/>
+    <path id="zero" fill-rule="evenodd" d="M18 0h18c13 0 20 7 20 20v24c0 14-7 20-20 20H18C6 64 0 57 0 44V20C0 7 6 0 18 0Zm0 15 22 31V21c0-5-2-8-7-8H23c-2 0-4 1-5 2Zm-2 6v23c0 5 3 8 7 8h10c2 0 4 0 5-1Z"/>
+    <path id="p" fill-rule="evenodd" d="M0 64V0h38c14 0 21 7 21 21 0 15-7 22-21 22H16v21Zm16-51v17h18c6 0 9-2 9-9 0-5-3-8-9-8Z"/>
+    <path id="r" fill-rule="evenodd" d="M0 64V0h35c14 0 21 7 21 21 0 10-5 17-14 20l18 23H41L25 42h-9v22Zm16-51v16h16c6 0 9-2 9-8s-3-8-9-8Z"/>
+    <path id="o" fill-rule="evenodd" d="M22 0h21c14 0 22 8 22 22v20c0 14-8 22-22 22H22C8 64 0 56 0 42V22C0 8 8 0 22 0Zm5 13c-7 0-11 4-11 11v16c0 7 4 11 11 11h11c7 0 11-4 11-11V24c0-7-4-11-11-11Z"/>
+    <path id="d" fill-rule="evenodd" d="M0 0h40c15 0 23 8 23 23v18c0 15-8 23-23 23H0Zm16 13v38h19c8 0 12-4 12-12V25c0-8-4-12-12-12Z"/>
+    <path id="u" d="M0 0h16v41c0 7 3 10 10 10h6c7 0 10-3 10-10V0h16v42c0 14-8 22-22 22H22C8 64 0 56 0 42Z"/>
+    <path id="g" d="M55 0l-8 13H27c-7 0-11 4-11 11v16c0 7 4 11 11 11h8c7 0 11-3 11-10v-4H26l9-12h27v16c0 15-9 23-24 23H23C8 64 0 56 0 42V22C0 8 8 0 23 0Z"/>
+  </defs>
+  <g id="since" transform="translate(10) skewX(-8)">
+    <use href="#s"/><use href="#i" x="63"/><use href="#n" x="86"/><use href="#c" x="153"/><use href="#e" x="214"/>
+  </g>
+  <g id="2002" transform="translate(10) skewX(-8)">
+    <use href="#two"/><use href="#zero" x="58"/><use href="#zero" x="115"/><use href="#two" x="173"/>
+  </g>
+  <g id="prod" transform="translate(10) skewX(-8)">
+    <use href="#p"/><use href="#r" x="60"/><use href="#o" x="117"/><use href="#d" x="188"/>
+  </g>
+  <g id="ucing" transform="translate(10) skewX(-8)">
+    <use href="#u"/><use href="#c" x="62"/><use href="#i" x="122"/><use href="#n" x="145"/><use href="#g" x="211"/>
+  </g>
+</svg>

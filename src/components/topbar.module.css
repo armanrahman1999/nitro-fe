@@ -1,5 +1,5 @@
 .header {
-  height: clamp(72px, 6.25vw, 120px);
+  height: var(--topbar-height);
 }
 
 .bar {

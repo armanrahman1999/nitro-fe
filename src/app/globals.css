@@ -13,6 +13,8 @@
    ========================================================================== */
 
 :root {
+  --topbar-height: clamp(72px, 6.25vw, 120px);
+
   /* color */
   --background: #0a0a0a;
   --foreground: #ffffff;
