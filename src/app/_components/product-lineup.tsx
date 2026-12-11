@@ -43,7 +43,7 @@ export function ProductLineup() {
   }
 
   return (
-    <section className={styles.section} aria-labelledby="lineup-title">
+    <section id="lineup" tabIndex={-1} className={styles.section} aria-labelledby="lineup-title">
       <h2 id="lineup-title" className="sr-only">NITRO energy drinks</h2>
       <ul className={styles.lineup}>
         {products.map(({ name, cost, attribute, image, size }, index) => (

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Exo_2, Inter } from "next/font/google";
+import { Footer } from "@/components/footer";
 import { Topbar } from "@/components/topbar";
 import "./globals.css";
 
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" tabIndex={-1}>
           {children}
         </main>
+        <Footer />
       </body>
     </html>
   );
