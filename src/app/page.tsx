@@ -1,8 +1,11 @@
+import styles from "./page.module.css";
+
 export default function Home() {
   return (
-    <div className="container-nitro flex min-h-svh flex-col items-center justify-center gap-4 text-center">
-      <h1 className="text-wordmark font-black text-primary">Nitro</h1>
-      <p className="text-lg font-medium">Zero-sugar energy drink</p>
+    <div className="bg-hero flow-root min-h-svh overflow-clip">
+      <h1 className={styles.wordmark}>
+        <span className="sr-only">NITRO</span>
+      </h1>
     </div>
   );
 }

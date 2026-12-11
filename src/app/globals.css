@@ -23,6 +23,7 @@
 
   /* primary: neon lime */
   --primary: #e0e600;
+  --wordmark-shade: #7d8000;
   --primary-hover: #eef23d;
   --primary-soft: rgb(224 230 0 / 0.12);
   --on-primary: #0a0a0a;
@@ -200,11 +201,9 @@
   @media (min-width: 1280px) { padding-block: 8rem; }
 }
 
-/* hero backdrop: soft radial lift behind the can */
+/* Hero backdrop */
 @utility bg-hero {
-  background:
-    radial-gradient(ellipse 60% 50% at 50% 48%, #1d1d1d 0%, transparent 70%),
-    var(--background);
+  background: radial-gradient(ellipse 54% 55% at 50% 48%, #222, #000);
 }
 
 /* ---------- accessibility ---------- */
