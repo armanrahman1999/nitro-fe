@@ -1,0 +1,133 @@
+.section {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  background: radial-gradient(ellipse 58% 67% at 50% 48%, #272727, #000);
+}
+
+.lineup {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 1920px);
+  aspect-ratio: 1920 / 1080;
+}
+
+.product {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: var(--width);
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* The measured frames describe the can bodies. Each PNG also includes a shadow and transparent padding. */
+.small {
+  --left: calc(100% * 120.28 / 1920);
+  --top: calc(100% * 392 / 1080);
+  --width: calc(100% * 167.655 / 1920);
+  --body-ratio: 167.655 / 442;
+  --export-width: calc(100% * 235 / 167.655);
+  --export-ratio: 235 / 578;
+  --export-top: calc(-100% * 71 / 442);
+}
+
+.medium {
+  --left: calc(100% * 467.1 / 1920);
+  --top: calc(100% * 312 / 1080);
+  --width: calc(100% * 198 / 1920);
+  --body-ratio: 198 / 522;
+  --export-width: calc(100% * 278 / 198);
+  --export-ratio: 278 / 683;
+  --export-top: calc(-100% * 84 / 522);
+}
+
+.large {
+  --left: calc(100% * 831.69 / 1920);
+  --top: calc(100% * 203 / 1080);
+  --width: calc(100% * 256.621 / 1920);
+  --body-ratio: 256.621 / 676.546;
+  --export-width: calc(100% * 327 / 256.621);
+  --export-ratio: 327 / 823;
+  --export-top: calc(-100% * 108 / 676.546);
+}
+
+.product:nth-child(4) { --left: 67.15%; }
+.product:last-child { --left: 85.25%; }
+
+.can {
+  position: relative;
+  aspect-ratio: var(--body-ratio);
+  transform: scale(0.95);
+  transform-origin: bottom center;
+}
+
+.imageFrame {
+  position: absolute;
+  top: var(--export-top);
+  left: 0;
+  width: var(--export-width);
+  aspect-ratio: var(--export-ratio);
+}
+
+.can::before {
+  content: "";
+  position: absolute;
+  inset: auto -4% -2% 0;
+  height: 5%;
+  border-radius: 50%;
+  background: #282828;
+}
+
+.large .can::before {
+  background: #888;
+  box-shadow: 0 0 0.85cqw rgb(224 230 0 / 55%);
+}
+
+.product h3 {
+  margin-top: 2.75cqw;
+  font-size: clamp(0.85rem, 1.25cqw, 1.5rem);
+}
+
+.large h3 { margin-top: 2.25cqw; }
+
+.attribute {
+  margin-top: 0.45em;
+  color: var(--muted-foreground);
+  font-size: clamp(0.75rem, 0.835cqw, 1rem);
+}
+
+.cost {
+  margin-top: 0.4em;
+  font-size: clamp(0.875rem, 1.25cqw, 1.5rem);
+  font-weight: 800;
+}
+
+@media (width < 48rem) {
+  .lineup {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    justify-items: center;
+    gap: 2.5rem 1rem;
+    padding: calc(var(--topbar-height) + 1.5rem) var(--gutter) 3rem;
+    aspect-ratio: auto;
+  }
+
+  .product {
+    position: static;
+    width: 100%;
+  }
+
+  .large { grid-column: 1 / -1; }
+
+  .can {
+    width: min(100%, 83px);
+    margin-inline: auto;
+  }
+
+  .medium .can { width: min(100%, 98px); }
+  .large .can { width: min(100%, 129px); }
+  .product h3 { margin-top: 1.25rem; }
+}
