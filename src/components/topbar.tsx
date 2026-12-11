@@ -7,7 +7,7 @@ import styles from "./topbar.module.css";
 
 const navigation = [
   { label: "Home", href: "/" },
-  { label: "Shop" },
+  { label: "Shop", href: "/shop" },
   { label: "About" },
   { label: "Gallery" },
   { label: "Contact" },

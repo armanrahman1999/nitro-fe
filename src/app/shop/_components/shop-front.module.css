@@ -1,0 +1,455 @@
+.page {
+  padding-top: var(--topbar-height);
+  background: var(--background);
+}
+
+.hero {
+  min-height: calc(100svh - var(--topbar-height));
+  background: var(--background);
+}
+
+.heroInner {
+  display: grid;
+  grid-template-areas:
+    "intro visual"
+    "details visual";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  width: min(100%, var(--container));
+  min-height: calc(100svh - var(--topbar-height));
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 5rem) var(--gutter);
+}
+
+.intro {
+  grid-area: intro;
+  align-self: end;
+}
+
+.title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(3.2rem, 7.2vw, 7.6rem);
+  letter-spacing: -0.065em;
+  line-height: 0.84;
+  text-wrap: nowrap;
+}
+
+.title span {
+  display: block;
+  white-space: nowrap;
+}
+
+.title span:last-child {
+  font-size: clamp(5rem, 10.6vw, 11rem);
+  color: var(--primary);
+}
+
+.description {
+  max-width: 28rem;
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.visual {
+  grid-area: visual;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin: 0;
+}
+
+.canStage {
+  position: relative;
+  width: min(100%, 570px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--primary);
+}
+
+.featuredCan {
+  object-fit: contain;
+  animation: can-arrive 600ms var(--ease-snap) both;
+}
+
+.productDetails {
+  grid-area: details;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: 0.5rem;
+}
+
+.selectedProduct {
+  min-width: 0;
+}
+
+.productName {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1;
+}
+
+.attribute {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+
+.price {
+  margin-top: 0.5rem;
+  color: var(--primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.actions {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.primaryAction,
+.buyButton {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.primaryAction {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.primaryAction:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.buyButton {
+  background: var(--surface);
+  color: var(--muted-foreground);
+  cursor: not-allowed;
+}
+
+.buyButton:disabled {
+  opacity: 1;
+}
+
+.buyStatus {
+  max-width: 12rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.page [data-reveal][data-revealed="true"] {
+  animation: rise-in 650ms var(--ease-snap) both;
+}
+
+.title[data-reveal][data-revealed="true"] {
+  animation-delay: 80ms;
+}
+
+.description[data-reveal][data-revealed="true"] {
+  animation-delay: 160ms;
+}
+
+.visual[data-reveal][data-revealed="true"] {
+  animation-delay: 220ms;
+}
+
+.productName[data-reveal][data-revealed="true"] {
+  animation-delay: 260ms;
+}
+
+.attribute[data-reveal][data-revealed="true"] {
+  animation-delay: 320ms;
+}
+
+.price[data-reveal][data-revealed="true"] {
+  animation-delay: 380ms;
+}
+
+.actions[data-reveal][data-revealed="true"] {
+  animation-delay: 440ms;
+}
+
+.lineupTitle[data-reveal][data-revealed="true"] {
+  animation-delay: 80ms;
+}
+
+.productChoice[data-reveal][data-revealed="true"] {
+  animation: rise-in 600ms var(--ease-snap) both;
+}
+
+.productItem:nth-child(2) .productChoice[data-revealed="true"] {
+  animation-delay: 70ms;
+}
+
+.productItem:nth-child(3) .productChoice[data-revealed="true"] {
+  animation-delay: 140ms;
+}
+
+.productItem:nth-child(4) .productChoice[data-revealed="true"] {
+  animation-delay: 210ms;
+}
+
+.productItem:nth-child(5) .productChoice[data-revealed="true"] {
+  animation-delay: 280ms;
+}
+
+.lineup {
+  background: var(--bg-elevated);
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  scroll-margin-top: calc(var(--topbar-height) + 1rem);
+}
+
+.lineupInner {
+  width: min(100%, var(--container));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.lineupHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.lineupTitle {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1;
+}
+
+.lineupHeading p {
+  font-size: 1rem;
+}
+
+.productList {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(0.5rem, 2vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.productItem {
+  min-width: 0;
+}
+
+.productChoice {
+  display: flex;
+  width: 100%;
+  min-height: 260px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 0.5rem;
+  padding: 0.75rem 0.25rem;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    opacity 180ms ease,
+    transform 180ms var(--ease-snap);
+}
+
+.productChoice[aria-pressed="false"] {
+  opacity: 0.56;
+}
+
+.productChoice[aria-pressed="true"] {
+  transform: translateY(-8px);
+}
+
+.productChoice:hover,
+.productChoice:focus-visible {
+  opacity: 1;
+}
+
+.choiceImage {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(150px, 20vw, 250px);
+}
+
+.choiceCan {
+  object-fit: contain;
+  transition: transform 180ms var(--ease-snap);
+}
+
+.productChoice:hover .choiceCan,
+.productChoice:focus-visible .choiceCan {
+  transform: translateY(-6px);
+}
+
+.small .choiceCan {
+  transform: scale(0.82);
+}
+
+.medium .choiceCan {
+  transform: scale(0.92);
+}
+
+.large .choiceCan {
+  transform: scale(1.06);
+}
+
+.small:hover .choiceCan,
+.small:focus-visible .choiceCan {
+  transform: scale(0.82) translateY(-6px);
+}
+
+.medium:hover .choiceCan,
+.medium:focus-visible .choiceCan {
+  transform: scale(0.92) translateY(-6px);
+}
+
+.large:hover .choiceCan,
+.large:focus-visible .choiceCan {
+  transform: scale(1.06) translateY(-6px);
+}
+
+.choiceName {
+  font-size: clamp(0.875rem, 1.3vw, 1.125rem);
+  font-weight: 700;
+}
+
+.productChoice[aria-pressed="true"] .choiceName {
+  color: var(--primary);
+}
+
+.choicePrice {
+  font-size: 1rem;
+}
+
+@keyframes can-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 767px) {
+  .heroInner {
+    grid-template-areas:
+      "intro"
+      "visual"
+      "details";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 1.5rem;
+    padding-block: 2rem 3rem;
+  }
+
+  .title {
+    font-size: clamp(3.2rem, 13.6vw, 5.5rem);
+  }
+
+  .title span:last-child {
+    font-size: clamp(5rem, 21vw, 7.5rem);
+  }
+
+  .description {
+    margin-top: 1rem;
+    font-size: 1rem;
+  }
+
+  .visual {
+    width: min(100%, 440px);
+    margin-inline: auto;
+  }
+
+  .productDetails {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+
+  .actions {
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .primaryAction,
+  .buyButton {
+    width: 100%;
+  }
+
+  .buyStatus {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: none;
+  }
+
+  .lineupHeading {
+    align-items: start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .productList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 0.5rem;
+  }
+
+  .productItem {
+    min-width: 0;
+  }
+
+  .productChoice {
+    min-height: 200px;
+    padding-inline: 0;
+  }
+
+  .choiceImage {
+    height: clamp(120px, 35vw, 155px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featuredCan,
+  .page [data-reveal][data-revealed="true"] {
+    animation: none;
+  }
+
+  .primaryAction,
+  .productChoice,
+  .choiceCan {
+    transition: none;
+  }
+}
