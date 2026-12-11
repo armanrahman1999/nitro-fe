@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Exo_2, Inter } from "next/font/google";
+import { Topbar } from "@/components/topbar";
 import "./globals.css";
 
 const display = Exo_2({
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <Topbar />
         <main id="main" tabIndex={-1}>
           {children}
         </main>
