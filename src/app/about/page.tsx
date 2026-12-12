@@ -41,7 +41,7 @@ export default function AboutPage() {
           </div>
         </div>
         <div className={styles.heroBand}>
-          <p>NITRO is an energy drink built around three simple facts.</p>
+          <p>NITRO has been producing energy drinks since 2002. Today its five cans share a black label and a bolt picked out in colour.</p>
           <Link className={styles.heroLink} href="/shop">
             Meet the lineup
           </Link>
@@ -59,8 +59,19 @@ export default function AboutPage() {
           </article>
         ))}
         <p className={styles.factCaption}>
-          The NITRO story, in the words on the can.
+          Look just below the rim for the zero-sugar mark. Lower down, the slanted NITRO lettering takes on the colour of each edition.
         </p>
+      </section>
+
+      <section className="container-nitro section-y grid items-center gap-8 md:grid-cols-2 md:gap-14" aria-labelledby="identity-title">
+        <div>
+          <h2 id="identity-title" className="text-h2">Anatomy of the NITRO can</h2>
+          <p className="mt-5 max-w-prose text-lg">The bolt is the first thing you see. Its long diagonal runs through a burst of colour, with a black field around it so the edges stay sharp.</p>
+          <p className="mt-4 max-w-prose text-muted-foreground">Green carries the lime used in the NITRO wordmark. Beside it, the other editions shift the same drawing into amber, red, cyan and violet. The shape ties the family together even when the names are out of view.</p>
+          <Link href="/gallery" className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary underline">See the artwork up close</Link>
+        </div>
+        <Image src="/hero/Can.png" alt="Side view of Nitro Green showing its lime bolt and slanted lettering"
+          width={1090} height={433} sizes="(min-width: 768px) 47vw, 90vw" className="w-full" />
       </section>
 
       <section className={styles.lineup} aria-labelledby="lineup-title">

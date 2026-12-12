@@ -18,7 +18,7 @@ export default function GalleryPage() {
             <span>NITRO</span>
             <span>UP CLOSE</span>
           </h1>
-          <p>Five cans. One NITRO lineup.</p>
+          <p>Follow the lightning bolt through five colour treatments, from amber to blue-violet.</p>
         </div>
         <Link href="/shop" className={styles.shopLink}>
           Explore the shop
@@ -44,13 +44,23 @@ export default function GalleryPage() {
               </div>
               <div className={styles.caption}>
                 <h2>{product.name}</h2>
-                <p>{product.attribute}</p>
+                <p>{product.artwork}</p>
               </div>
             </li>
           ))}
         </ul>
       </section>
 
+      <section className="container-nitro section-y grid items-center gap-8 md:grid-cols-2 md:gap-16" aria-labelledby="campaign-title">
+        <Image src="/hero/Hero%20image.png" alt="A footballer advancing with the ball, with streaks of light trailing the boot"
+          width={884} height={920} sizes="(min-width: 768px) 45vw, 90vw" className="w-full" />
+        <div>
+          <h2 id="campaign-title" className="text-h2">The campaign frame</h2>
+          <p className="mt-5 max-w-prose text-lg">On the home page, the can cuts across this photograph. Here the full frame reveals the ball in the foreground and the trail of light behind the player’s boot.</p>
+          <p className="mt-4 max-w-prose text-muted-foreground">The photograph stays monochrome. Set against it, the lime on Nitro Green becomes the single point of colour.</p>
+          <Link href="/" className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary underline">View the home campaign</Link>
+        </div>
+      </section>
       <section className={styles.close} aria-label="Shop NITRO">
         <p>Find your can in the lineup.</p>
         <Link href="/shop" className={styles.shopLink}>

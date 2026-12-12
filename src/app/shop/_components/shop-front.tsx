@@ -63,6 +63,7 @@ export function ShopFront() {
             <div className={styles.selectedProduct}>
               <h2 className={styles.productName} data-reveal>{selectedProduct.name}</h2>
               <p className={styles.attribute} data-reveal>{selectedProduct.attribute}</p>
+              <p className="mt-3 max-w-[32ch]">{selectedProduct.artwork}</p>
               <p className={styles.price} data-reveal>{selectedProduct.cost.toFixed(2)} $</p>
             </div>
             <div className={styles.actions} data-reveal>

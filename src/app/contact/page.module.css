@@ -80,6 +80,7 @@
 }
 
 .field input,
+.field select,
 .field textarea {
   width: 100%;
   min-height: 48px;
@@ -98,6 +99,7 @@
 }
 
 .field input:focus-visible,
+.field select:focus-visible,
 .field textarea:focus-visible {
   border-color: var(--primary);
   outline: 2px solid var(--primary);

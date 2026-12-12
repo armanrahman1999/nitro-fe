@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import styles from "./page.module.css";
 import { ContactForm } from "./_components/contact-form";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Send NITRO a message using the contact form.",
+  description: "Prepare a NITRO product, retail or event enquiry and find answers about the lineup.",
 };
 
 export default function ContactPage() {
@@ -29,12 +30,29 @@ export default function ContactPage() {
           <div className={styles.contentInner}>
             <h1 id="contact-title" className={styles.title}>Contact NITRO</h1>
             <p className={styles.description}>
-              Have a question? Write us a message and continue in your email app.
+              Have a question about a can, a retail enquiry or an event in mind? Choose a topic to prepare your email.
             </p>
-            <ContactForm />
+            <ContactForm contactAddress={process.env.NITRO_CONTACT_EMAIL?.trim() || ""} />
           </div>
         </section>
       </div>
+      <section className="container-nitro section-y grid gap-8 md:grid-cols-2 md:gap-16" aria-labelledby="contact-help">
+        <h2 id="contact-help" className="text-h2">Quick answers</h2>
+        <div className="grid content-start">
+          <details className="border-b border-line py-2">
+            <summary className="cursor-pointer py-3 font-semibold">Which blue can am I looking at?</summary>
+            <p className="pb-4">Sky has a bright cyan bolt. Blue has a darker, violet-blue bolt. The <Link href="/gallery" className="text-primary underline">can gallery</Link> shows both labels.</p>
+          </details>
+          <details className="border-b border-line py-2">
+            <summary className="cursor-pointer py-3 font-semibold">Can I place an order online?</summary>
+            <p className="pb-4">You can compare prices and build a cart in the <Link href="/shop" className="text-primary underline">shop</Link>. Online checkout is currently unavailable.</p>
+          </details>
+          <details className="border-b border-line py-2">
+            <summary className="cursor-pointer py-3 font-semibold">What should I include about a specific can?</summary>
+            <p className="pb-4">Include the edition name, where you found it and any batch or date code printed on the can. You can attach a clear photo of the label in your email app.</p>
+          </details>
+        </div>
+      </section>
     </div>
   );
 }
