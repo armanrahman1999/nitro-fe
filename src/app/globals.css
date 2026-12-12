@@ -172,6 +172,11 @@
     text-wrap: balance;
   }
 
+  h1 {
+    letter-spacing: -.035em;
+    word-spacing: .06em;
+  }
+
   p { text-wrap: pretty; }
 
   ::selection {
@@ -190,6 +195,24 @@
 }
 
 /* ---------- reusable layout utilities ---------- */
+/* Keep the brand name in the heading while colouring the actual logo with the text. */
+@utility nitro-mark {
+  display: inline-block;
+  width: 3.1em;
+  aspect-ratio: 73 / 17;
+  margin-block: .08em .01em;
+  overflow: hidden;
+  text-indent: 100%;
+  white-space: nowrap;
+  background-color: currentColor;
+  mask: url("/nitro.svg") center / contain no-repeat;
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}
+
 @utility container-nitro {
   width: 100%;
   max-width: var(--container);

@@ -17,7 +17,7 @@ export default function GalleryPage() {
       <section className={styles.intro} aria-labelledby="gallery-title">
         <div className={styles.introCopy}>
           <h1 id="gallery-title" className={styles.title}>
-            <span>NITRO</span>
+            <span className="nitro-mark">NITRO</span>
             <span>UP CLOSE</span>
           </h1>
           <p>Follow the lightning bolt through five colour treatments, from amber to blue-violet.</p>

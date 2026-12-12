@@ -59,6 +59,7 @@
 .base small { font-size: inherit; }
 
 @media (width < 40rem) {
+  .info, .base { font-size: .875rem; }
   .info { grid-template-columns: 1fr auto; gap: 0.5rem 1rem; }
   .info .link { grid-column: 1 / -1; }
 }

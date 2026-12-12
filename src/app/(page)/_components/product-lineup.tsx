@@ -78,7 +78,7 @@ export function ProductLineup() {
           onClick={(event) => select(wrapPosition(selected - 1), event.timeStamp)}>
           <ArrowLeft aria-hidden="true" />
         </Button>
-        <Button asChild className="min-w-44">
+        <Button asChild className="min-w-44 max-[23rem]:px-2">
           <Link href={`/gallery/${products[selected].id}`}>
             Inspect {products[selected].name} <ArrowUpRight aria-hidden="true" />
           </Link>

@@ -20,7 +20,6 @@
   margin: 0;
   color: var(--foreground);
   font-size: clamp(5rem, 12vw, 10.5rem);
-  letter-spacing: -0.07em;
   line-height: 0.78;
 }
 

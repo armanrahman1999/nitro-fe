@@ -22,7 +22,9 @@ export function ArtworkInspector({ product }: { product: Product }) {
         </div>
       </figure>
       <div className={styles.details}>
-        <h1 className={styles.title}>{product.name}</h1>
+        <h1 className={styles.title}>
+          <span className="nitro-mark">NITRO</span>{" "}{product.name.replace("Nitro ", "")}
+        </h1>
         <p className={styles.description}>{product.artwork}</p>
         <nav aria-label="Choose an edition" className={styles.editions}>
           {products.map((edition) => (

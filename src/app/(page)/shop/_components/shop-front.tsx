@@ -28,7 +28,7 @@ export function ShopShowcase({ selectedProduct }: { selectedProduct: Product }) 
           <div className={styles.intro}>
             <h1 id="shop-title" className={styles.title} data-reveal>
               <span>Pick your</span>
-              <span>NITRO</span>
+              <span className="nitro-mark">NITRO</span>
             </h1>
             <p className={styles.description} data-reveal>
               Shop five cans of zero-sugar NITRO energy drink.

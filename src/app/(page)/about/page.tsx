@@ -24,7 +24,7 @@ export default function AboutPage() {
         <div className={styles.heroTop}>
           <div className={styles.heroCopy}>
             <h1 id="about-title" className={styles.title}>
-              <span>NITRO</span>
+              <span className="nitro-mark">NITRO</span>
               <span>ENERGY DRINK</span>
             </h1>
             <p className={styles.subtitle}>

@@ -13,24 +13,22 @@ export function Topbar() {
       className={`${styles.header} fixed inset-x-0 top-0 z-30 bg-black`}
     >
       <div className={`${styles.bar} mx-auto flex items-center justify-between`}>
-        <div className="flex items-center gap-2 sm:gap-4">
-          <Link href="/" aria-label="NITRO home" className="flex min-h-11 items-center">
-            <Image
-              className={styles.logo}
-              src="/nitro.svg"
-              alt="NITRO"
-              width={73}
-              height={17}
-              loading="eager"
-            />
-          </Link>
-          <CartPopover />
-        </div>
+        <Link href="/" aria-label="NITRO home" className="flex min-h-11 items-center">
+          <Image
+            className={styles.logo}
+            src="/nitro.svg"
+            alt="NITRO"
+            width={73}
+            height={17}
+            loading="eager"
+          />
+        </Link>
         <Navigation />
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <Button asChild className={`${styles.buy} h-11 min-h-11 rounded-none py-0 font-medium`}>
             <Link href="/shop">Buy Now</Link>
           </Button>
+          <CartPopover />
           <Popover.Root>
             <Popover.Trigger asChild>
               <Button

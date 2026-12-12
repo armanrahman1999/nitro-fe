@@ -48,7 +48,7 @@ export function CartPopover() {
       <Popover.Portal>
         <Popover.Content
           aria-label="Shopping cart"
-          align="start"
+          align="end"
           sideOffset={8}
           collisionPadding={16}
           className="z-50 max-h-[var(--radix-popover-content-available-height)] w-[min(25rem,calc(100vw-2rem))] origin-[var(--radix-popover-content-transform-origin)] overflow-y-auto overscroll-contain border bg-popover p-4 text-popover-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95"
@@ -82,7 +82,7 @@ export function CartPopover() {
                     key={product.name}
                     className="flex items-center gap-3"
                   >
-                    <div className="relative size-10 shrink-0 bg-surface sm:size-14">
+                    <div className="relative size-10 shrink-0 bg-surface max-[23rem]:hidden sm:size-14">
                       <Image
                         src={product.image}
                         alt=""

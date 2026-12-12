@@ -113,11 +113,22 @@
   font-weight: 800;
 }
 
+@media (width < 64rem) {
+  .section { min-height: 0; }
+}
+
+@media (48rem <= width < 64rem) {
+  .lineup { margin-bottom: 2rem; }
+  .name, .attribute { font-size: .875rem; }
+  .cost { font-size: 1rem; }
+}
+
 @media (width < 48rem) {
   .lineup {
     width: min(100%, 540px);
-    aspect-ratio: 375 / 410;
-    margin-block-start: var(--topbar-height);
+    /* The centre can ends at y=310. Reserve space for the caption and controls below it. */
+    aspect-ratio: 375 / 310;
+    margin-bottom: 7.25rem;
   }
 
   .product {
@@ -133,4 +144,6 @@
   }
 
   .select[aria-pressed="true"] .caption { pointer-events: auto; }
+  .name, .cost { font-size: 1.125rem; }
+  .attribute { font-size: .875rem; }
 }

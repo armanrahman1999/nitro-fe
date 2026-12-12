@@ -26,7 +26,7 @@
 .tools button { cursor: pointer; }
 .tools button[aria-pressed="true"] { background: var(--foreground); color: var(--on-primary); }
 .details { align-self: center; min-width: 0; padding: clamp(1.35rem, 3.6vw, 4rem); }
-.title { font-size: clamp(2.8rem, 5vw, 5.5rem); line-height: .94; letter-spacing: -.045em; }
+.title { font-size: clamp(2.8rem, 5vw, 5.5rem); line-height: .94; }
 .description { margin-block: 1.25rem; max-width: 38ch; color: var(--muted-foreground); }
 .editions { display: flex; flex-wrap: wrap; gap: .4rem; }
 .editions a { border: 1px solid var(--border); }

@@ -1,6 +1,5 @@
 import { RevealGroup } from "@/components/reveal-group";
 import { pageMetadata } from "@/lib/site";
-import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
 import { ContactForm } from "./_components/contact-form";
@@ -24,7 +23,7 @@ export default function ContactPage() {
         </div>
         <section className={styles.content} aria-labelledby="contact-title">
           <h1 id="contact-title" className={styles.title}>
-            Contact <Image src="/nitro.svg" alt="NITRO" width={219} height={51} />
+            Contact <span className="nitro-mark text-primary">NITRO</span>
           </h1>
           <ContactForm contactAddress={process.env.NITRO_CONTACT_EMAIL?.trim() || ""} />
         </section>
