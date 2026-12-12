@@ -2,12 +2,19 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useCart } from "@/components/cart-provider";
 import { products } from "@/lib/products";
 import styles from "./shop-front.module.css";
 
 export function ShopFront() {
   const [selectedIndex, setSelectedIndex] = useState(2);
   const selectedProduct = products[selectedIndex];
+  const { addToCart, setCartOpen } = useCart();
+
+  function buySelectedProduct() {
+    addToCart(selectedProduct);
+    setCartOpen(true);
+  }
 
   useEffect(() => {
     const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]");
@@ -65,13 +72,12 @@ export function ShopFront() {
               <button
                 className={styles.buyButton}
                 type="button"
-                disabled
-                aria-describedby="buy-status"
+                onClick={buySelectedProduct}
               >
                 Buy now
               </button>
-              <p id="buy-status" className={styles.buyStatus}>
-                Online ordering is coming soon.
+              <p className={styles.buyStatus}>
+                Adds this can to your cart.
               </p>
             </div>
           </div>

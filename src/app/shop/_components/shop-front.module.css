@@ -141,12 +141,14 @@
 
 .buyButton {
   background: var(--surface);
-  color: var(--muted-foreground);
-  cursor: not-allowed;
+  color: var(--foreground);
+  cursor: pointer;
 }
 
-.buyButton:disabled {
-  opacity: 1;
+.buyButton:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+  transform: translateY(-2px);
 }
 
 .buyStatus {

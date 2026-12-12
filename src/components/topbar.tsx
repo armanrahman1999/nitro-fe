@@ -3,14 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { Popover } from "radix-ui";
 import { Button } from "@/components/ui/button";
+import { CartPopover } from "@/components/cart-popover";
 import styles from "./topbar.module.css";
 
 const navigation = [
   { label: "Home", href: "/" },
   { label: "Shop", href: "/shop" },
-  { label: "About" },
-  { label: "Gallery" },
-  { label: "Contact" },
+  { label: "About", href: "/about" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact", href: "/contact" },
 ];
 
 function Navigation({ mobile = false }: { mobile?: boolean }) {
@@ -76,13 +77,10 @@ export function Topbar() {
         </Link>
         <Navigation />
         <div className="flex items-center gap-3">
-          <Button
-            disabled
-            title="Shopping coming soon"
-            className={`${styles.buy} h-11 min-h-11 rounded-none py-0 font-medium disabled:opacity-100`}
-          >
-            Buy Now
+          <Button asChild className={`${styles.buy} h-11 min-h-11 rounded-none py-0 font-medium`}>
+            <Link href="/shop">Buy Now</Link>
           </Button>
+          <CartPopover />
           <Popover.Root>
             <Popover.Trigger asChild>
               <Button
