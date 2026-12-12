@@ -5,8 +5,8 @@ import Link from "next/link";
 import { Popover } from "radix-ui";
 import { Button } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/site";
-import { ScrollingHeroArtwork } from "../_components/scrolling-hero-artwork";
-import { ProductLineup } from "../_components/product-lineup";
+import { ScrollingHeroArtwork } from "./_components/scrolling-hero-artwork";
+import { ProductLineup } from "./_components/product-lineup";
 import styles from "./page.module.css";
 
 export const metadata = pageMetadata(
