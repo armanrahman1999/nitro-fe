@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSelectedLayoutSegments } from "next/navigation";
-import { Popover } from "radix-ui";
+import { PopoverClose } from "@/components/ui/popover";
 import styles from "./topbar.module.css";
 
 const navigation = [
@@ -36,9 +36,9 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
         );
 
         return mobile ? (
-          <Popover.Close key={label} asChild>
+          <PopoverClose key={label} asChild>
             {link}
-          </Popover.Close>
+          </PopoverClose>
         ) : link;
       })}
     </nav>

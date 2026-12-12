@@ -52,7 +52,8 @@
 .heroProduct {
   position: absolute;
   right: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
-  bottom: -7%;
+  inset-block: 0;
+  margin-block: auto;
   width: clamp(230px, 34vw, 490px);
   aspect-ratio: 1;
   transform: rotate(5deg);
@@ -82,28 +83,6 @@
 .heroBand p {
   max-width: 38ch;
   font-size: clamp(1rem, 1.6vw, 1.25rem);
-}
-
-.heroLink,
-.shopLink {
-  display: inline-flex;
-  min-height: 48px;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1.25rem;
-  background: var(--primary);
-  color: var(--on-primary);
-  font-weight: 700;
-  text-decoration: none;
-  transition:
-    background-color 160ms ease,
-    transform 160ms ease;
-}
-
-.heroLink:hover,
-.shopLink:hover {
-  background: var(--primary-hover);
-  transform: translateY(-2px);
 }
 
 .facts {
@@ -232,6 +211,21 @@
   margin: clamp(2rem, 5vw, 4rem) auto 0;
 }
 
+@media (48rem <= width < 75rem), (width >= 75rem) and (orientation: portrait) {
+  .heroTop {
+    min-height: clamp(28rem, 59vw, 45rem);
+  }
+
+  .heroProduct {
+    right: -2%;
+    width: min(50vw, 40rem);
+  }
+
+  .heroBand {
+    min-height: 10rem;
+  }
+}
+
 @media (min-width: 768px) and (max-width: 1023px) {
   .facts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -280,9 +274,9 @@
 
 @media (max-width: 767px) {
   .heroTop {
-    min-height: 60svh;
-    align-items: start;
-    padding-block: 4rem 2rem;
+    display: grid;
+    min-height: 0;
+    padding-block: 3rem 0;
   }
 
   .title {
@@ -300,8 +294,10 @@
   }
 
   .heroProduct {
-    right: -5%;
-    bottom: -12%;
+    position: relative;
+    inset: auto;
+    justify-self: end;
+    margin-block: -1rem 0;
     width: clamp(200px, 62vw, 320px);
   }
 
@@ -372,8 +368,6 @@
     clip-path: none;
   }
 
-  .heroLink,
-  .shopLink,
   .productImage {
     transition: none;
   }

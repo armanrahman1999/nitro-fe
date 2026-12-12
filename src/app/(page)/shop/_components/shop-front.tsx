@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { RevealGroup } from "@/components/reveal-group";
-import { useCart } from "@/components/cart-provider";
+import { RevealGroup } from "@/components/ui/reveal-group";
+import { useCart } from "@/components/cart/cart-provider";
+import { Button } from "@/components/ui/button";
 import { findEdition, products, type Product } from "@/lib/products";
 import styles from "./shop-front.module.css";
 
@@ -35,14 +36,14 @@ export function ShopShowcase({ selectedProduct }: { selectedProduct: Product }) 
             </p>
           </div>
 
-          <figure className={styles.visual} data-reveal>
+          <figure className={styles.visual}>
             <div className={styles.canStage}>
               <Image
                 key={selectedProduct.name}
                 src={selectedProduct.image}
                 alt={`${selectedProduct.name} energy drink can`}
                 fill
-                sizes="(max-width: 767px) 90vw, (max-width: 1440px) 42vw, 600px"
+                sizes="(max-width: 767px) min(90vw, 440px), min(42vw, 570px)"
                 preload
                 className={styles.featuredCan}
               />
@@ -57,18 +58,14 @@ export function ShopShowcase({ selectedProduct }: { selectedProduct: Product }) 
               <p className={styles.price} data-reveal>{selectedProduct.cost.toFixed(2)} $</p>
             </div>
             <div className={styles.actions} data-reveal>
-              <a className={styles.primaryAction} href="#lineup">
-                Choose a can
-              </a>
-              <button
-                className={styles.buyButton}
-                type="button"
-                onClick={buySelectedProduct}
-              >
+              <Button asChild variant="muted" size="cta">
+                <a href="#lineup">Choose a can</a>
+              </Button>
+              <Button type="button" size="cta" onClick={buySelectedProduct}>
                 Add to cart
-              </button>
+              </Button>
               <p className={styles.buyStatus}>
-                Adds this can to your cart.
+                Demo checkout. No payment required.
               </p>
             </div>
           </div>
@@ -96,7 +93,7 @@ export function ShopShowcase({ selectedProduct }: { selectedProduct: Product }) 
                       src={product.image}
                       alt=""
                       fill
-                      sizes="(max-width: 767px) 42vw, 18vw"
+                      sizes="(max-width: 767px) 29vw, min(17vw, 256px)"
                       loading="lazy"
                       className={styles.choiceCan}
                     />

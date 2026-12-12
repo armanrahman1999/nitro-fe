@@ -166,7 +166,7 @@
   background: url("/hero/Social media icons.png") no-repeat;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .details {
     grid-template-columns: 1fr 345px 1fr;
     justify-items: start;
@@ -232,7 +232,7 @@
 }
 
 /* Keep the scroll transition on portrait tablets, with the copy directly below the artwork. */
-@media (48rem <= width < 64rem) and (orientation: portrait) {
+@media (width >= 48rem) and (orientation: portrait) {
   .scene {
     display: grid;
     align-content: center;

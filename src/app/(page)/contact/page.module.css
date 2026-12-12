@@ -107,25 +107,7 @@
   grid-column: 1 / -1;
 }
 
-.field :is(input, select, textarea) {
-  width: 100%;
-  min-width: 0;
-  min-height: 46px;
-  padding: .625rem .875rem;
-  border: 1px solid #737373;
-  border-radius: 0;
-  background: var(--surface);
-  color: var(--foreground);
-  font-size: 1rem;
-  font-weight: 400;
-}
-
-.field textarea {
-  min-height: 6rem;
-  resize: vertical;
-}
-
-.field:focus-within > span { color: var(--primary); }
+.field:focus-within > span:first-child { color: var(--primary); }
 
 .hint, .disclaimer {
   margin-top: -.45rem;

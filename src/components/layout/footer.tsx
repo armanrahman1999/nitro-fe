@@ -1,4 +1,4 @@
-import { RevealGroup } from "@/components/reveal-group";
+import { RevealGroup } from "@/components/ui/reveal-group";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";

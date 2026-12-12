@@ -17,8 +17,12 @@ export function ArtworkInspector({ product }: { product: Product }) {
         <Image src={product.image} alt={detail ? `Lightning bolt detail on ${product.name}` : `${product.name} can`}
           fill sizes="(max-width: 767px) 340px, 540px" className={styles.can} preload />
         <div className={styles.tools} role="group" aria-label="Artwork view">
-          <button type="button" aria-pressed={!detail} onClick={() => setDetail(false)}><Scan size={16} aria-hidden="true" />Full can</button>
-          <button type="button" aria-pressed={detail} onClick={() => setDetail(true)}><ZoomIn size={16} aria-hidden="true" />Bolt detail</button>
+          <Button type="button" variant="ghost" size="sm" aria-pressed={!detail} onClick={() => setDetail(false)}>
+            <Scan aria-hidden="true" />Full can
+          </Button>
+          <Button type="button" variant="ghost" size="sm" aria-pressed={detail} onClick={() => setDetail(true)}>
+            <ZoomIn aria-hidden="true" />Bolt detail
+          </Button>
         </div>
       </figure>
       <div className={styles.details}>

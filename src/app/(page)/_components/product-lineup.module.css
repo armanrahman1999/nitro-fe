@@ -113,14 +113,14 @@
   font-weight: 800;
 }
 
-@media (width < 64rem) {
+@media (width < 64rem), (orientation: portrait) {
   .section { min-height: 0; }
 }
 
-@media (48rem <= width < 64rem) {
+@media (48rem <= width < 64rem), (width >= 64rem) and (orientation: portrait) {
   .lineup { margin-bottom: 2rem; }
-  .name, .attribute { font-size: .875rem; }
-  .cost { font-size: 1rem; }
+  .name, .attribute { font-size: clamp(.875rem, 1.4cqw, 1rem); }
+  .cost { font-size: clamp(1rem, 1.6cqw, 1.25rem); }
 }
 
 @media (width < 48rem) {

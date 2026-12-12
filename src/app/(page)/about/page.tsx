@@ -1,4 +1,5 @@
-import { RevealGroup } from "@/components/reveal-group";
+import { Button } from "@/components/ui/button";
+import { RevealGroup } from "@/components/ui/reveal-group";
 import { pageMetadata } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
@@ -36,7 +37,7 @@ export default function AboutPage() {
               src="/hero/nitro-green.png"
               alt=""
               fill
-              sizes="(max-width: 767px) 65vw, 36vw"
+              sizes="(max-width: 767px) min(62vw, 320px), (max-width: 1199px) 50vw, (orientation: portrait) min(50vw, 640px), min(34vw, 490px)"
               preload
               className={styles.heroCan}
             />
@@ -44,9 +45,9 @@ export default function AboutPage() {
         </div>
         <div className={styles.heroBand}>
           <p>NITRO has been producing energy drinks since 2002. Today its five cans share a black label and a bolt picked out in colour.</p>
-          <Link className={styles.heroLink} href="/shop">
-            Meet the lineup
-          </Link>
+          <Button asChild size="cta">
+            <Link href="/shop">Meet the lineup</Link>
+          </Button>
         </div>
       </section>
 
@@ -97,9 +98,9 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
-        <Link className={styles.shopLink} href="/shop">
-          Explore the shop
-        </Link>
+        <Button asChild size="cta" className={styles.shopLink}>
+          <Link href="/shop">Explore the shop</Link>
+        </Button>
       </section>
     </RevealGroup>
   );

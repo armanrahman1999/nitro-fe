@@ -36,27 +36,6 @@
   font-size: clamp(1rem, 1.6vw, 1.25rem);
 }
 
-.shopLink {
-  display: inline-flex;
-  min-height: 48px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1.25rem;
-  background: var(--primary);
-  color: var(--on-primary);
-  font-weight: 700;
-  text-decoration: none;
-  transition:
-    background-color 160ms ease,
-    transform 160ms ease;
-}
-
-.shopLink:hover {
-  background: var(--primary-hover);
-  transform: translateY(-2px);
-}
-
 .gallery {
   padding: 0 var(--gutter) clamp(4rem, 8vw, 7rem);
 }
@@ -252,7 +231,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shopLink,
   .can {
     transition: none;
   }

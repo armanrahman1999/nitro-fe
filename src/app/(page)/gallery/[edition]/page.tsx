@@ -5,8 +5,8 @@ import { Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
 import { findEdition, products } from "@/lib/products";
 import { pageMetadata } from "@/lib/site";
-import { ArtworkInspector } from "./artwork-inspector";
-import styles from "./inspector.module.css";
+import { ArtworkInspector } from "./_components/artwork-inspector";
+import styles from "./_components/inspector.module.css";
 
 export function generateStaticParams() {
   return products.map(({ id }) => ({ edition: id }));

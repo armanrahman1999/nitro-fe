@@ -3,6 +3,9 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { Textarea } from "@/components/ui/textarea";
 import styles from "../page.module.css";
 
 const enquiryTopics = {
@@ -36,31 +39,27 @@ export function ContactForm({ contactAddress }: { contactAddress: string }) {
     >
       <label className={styles.field}>
         <span>Enquiry topic</span>
-        <select name="topic" value={topic} onChange={(event) => setTopic(event.target.value as keyof typeof enquiryTopics)}>
-          {Object.keys(enquiryTopics).map((label) => <option key={label}>{label}</option>)}
-        </select>
+        <NativeSelect
+          name="topic"
+          value={topic}
+          onChange={(event) => setTopic(event.target.value as keyof typeof enquiryTopics)}
+        >
+          {Object.keys(enquiryTopics).map((label) => (
+            <NativeSelectOption key={label}>{label}</NativeSelectOption>
+          ))}
+        </NativeSelect>
       </label>
       <label className={styles.field}>
         <span>Name</span>
-        <input
-          autoComplete="name"
-          name="name"
-          required
-          type="text"
-        />
+        <Input autoComplete="name" name="name" required type="text" />
       </label>
       <label className={styles.field}>
         <span>Email</span>
-        <input
-          autoComplete="email"
-          name="email"
-          required
-          type="email"
-        />
+        <Input autoComplete="email" name="email" required type="email" />
       </label>
       <label className={styles.field}>
         <span>Message</span>
-        <textarea aria-describedby="message-guidance" name="message" required rows={3} />
+        <Textarea aria-describedby="message-guidance" name="message" required rows={3} />
       </label>
       <p id="message-guidance" className={styles.hint} aria-live="polite">{enquiryTopics[topic]}</p>
       <Button className={styles.submit} type="submit" aria-describedby="email-delivery">

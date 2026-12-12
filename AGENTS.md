@@ -8,12 +8,18 @@ Use Bun with the checked-in `bun.lock`. The app uses Next.js App Router, React, 
 - For implementation, follow [.agents/skills/senior-frontend/SKILL.md](.agents/skills/senior-frontend/SKILL.md) and its relevant references. The project agents `nitro_ux` and `nitro_frontend` cover those roles when delegation is requested.
 - Use the actual brief and supplied assets. Verify product claims, prices, external links and nutrition data. Keep proposed sections separate from requested work.
 
-## Organization
+## shadcn/ui first
 
-- `src/app` owns routing, layouts, metadata and global styles. Keep pages and layouts as Server Components. Add client boundaries close to browser APIs, state and event handlers.
-- Put reusable shadcn primitives in `src/components/ui`. Keep route-specific components beside their route in `_components` when useful. Extract shared layout or sections into `src/components` as reuse emerges.
-- Use `@/*` for imports from `src`. Keep shared helpers in `src/lib` and static assets in `public`. Add folders only when they have a consumer.
-- Extend `src/app/globals.css` for shared tokens. Use neon lime for primary actions and focus, white for text and secondary actions, and dark surfaces. Use Exo 2 for display and Inter for reading.
+- Start in `src/components/ui`. Reuse an existing primitive or compose it with props, `asChild` and variants before creating a new control. Use `Button asChild` with Next.js `Link` for a button-shaped link. Keep native semantics for bespoke interactions such as the product wheel.
+- For a missing primitive, check `components.json` and preview `bun run shadcn add <component> --dry-run`. Review the files and dependencies, then add only what the screen uses. Preserve the configured Radix Nova style, aliases, local variants and theme. Avoid bulk installs and overwriting customized files.
+- Keep Radix imports inside `ui`. Use named exports and direct imports such as `@/components/ui/popover`. Forward native props, refs and accessible names. Merge classes with `cn` from `@/lib/utils`. Keep product data, routes and cart state outside the primitives.
+- Use shared tokens from `src/app/globals.css`. Use neon lime for primary actions and focus, white for text and secondary actions, and dark surfaces. Use Exo 2 for display and Inter for reading. Preserve visible keyboard focus, 44px touch targets, native form validation and reduced motion. Animate transforms and opacity without delaying input or dismissal.
+
+## Where code belongs
+
+- `src/app/(page)` holds page routes. Keep route-specific sections and behavior in the nearest `_components` folder, with their CSS modules beside them. The root layout, metadata routes and global styles stay in `src/app`.
+- `src/components/ui` holds the shared shadcn primitives and reusable UI compositions. `src/components/layout` owns the topbar, navigation and footer. `src/components/cart` owns cart state and the cart panel.
+- Keep pages and layouts as Server Components. Put client boundaries close to browser APIs, state and event handlers. Import shared modules via `@/*`, keep helpers and data in `src/lib`, and store assets in `public`. Add folders only when they have a consumer.
 
 ## Verification
 

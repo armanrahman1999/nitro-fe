@@ -61,7 +61,7 @@ export function ProductLineup() {
             >
               <span className={`${styles.can} ${styles[size]}`}>
                 <span className={styles.imageFrame}>
-                  <Image src={image} alt="" fill sizes="(max-width: 767px) 210px, (max-width: 1920px) 18vw, 360px" />
+                  <Image src={image} alt="" fill sizes="(max-width: 767px) min(39vw, 210px), min(18vw, 360px)" />
                 </span>
               </span>
               <span className={styles.caption}>

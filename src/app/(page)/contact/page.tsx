@@ -1,4 +1,4 @@
-import { RevealGroup } from "@/components/reveal-group";
+import { RevealGroup } from "@/components/ui/reveal-group";
 import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import styles from "./page.module.css";

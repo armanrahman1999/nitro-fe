@@ -1,9 +1,9 @@
 import { Menu } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Popover } from "radix-ui";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
-import { CartPopover } from "@/components/cart-popover";
+import { CartPopover } from "@/components/cart/cart-popover";
 import { Navigation } from "./navigation";
 import styles from "./topbar.module.css";
 
@@ -29,8 +29,8 @@ export function Topbar() {
             <Link href="/shop">Buy Now</Link>
           </Button>
           <CartPopover />
-          <Popover.Root>
-            <Popover.Trigger asChild>
+          <Popover>
+            <PopoverTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon-sm"
@@ -39,18 +39,15 @@ export function Topbar() {
               >
                 <Menu className="size-6" />
               </Button>
-            </Popover.Trigger>
-            <Popover.Portal>
-              <Popover.Content
-                aria-label="Navigation menu"
-                align="end"
-                sideOffset={8}
-                className="z-40 w-56 border bg-popover px-6 py-3 text-popover-foreground md:hidden"
-              >
-                <Navigation mobile />
-              </Popover.Content>
-            </Popover.Portal>
-          </Popover.Root>
+            </PopoverTrigger>
+            <PopoverContent
+              aria-label="Navigation menu"
+              align="end"
+              className="w-56 px-6 py-3 md:hidden"
+            >
+              <Navigation mobile />
+            </PopoverContent>
+          </Popover>
         </div>
       </div>
     </header>

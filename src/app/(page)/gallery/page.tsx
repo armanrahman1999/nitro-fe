@@ -1,4 +1,5 @@
-import { RevealGroup } from "@/components/reveal-group";
+import { Button } from "@/components/ui/button";
+import { RevealGroup } from "@/components/ui/reveal-group";
 import { pageMetadata } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,9 +23,9 @@ export default function GalleryPage() {
           </h1>
           <p>Follow the lightning bolt through five colour treatments, from amber to blue-violet.</p>
         </div>
-        <Link href="/shop" className={styles.shopLink}>
-          Explore the shop
-        </Link>
+        <Button asChild size="cta">
+          <Link href="/shop">Explore the shop</Link>
+        </Button>
       </section>
 
       <section className={styles.gallery} aria-label="NITRO can gallery">
@@ -66,9 +67,9 @@ export default function GalleryPage() {
       </section>
       <section className={styles.close} aria-label="Shop NITRO">
         <p>Find your can in the lineup.</p>
-        <Link href="/shop" className={styles.shopLink}>
-          Shop NITRO
-        </Link>
+        <Button asChild size="cta">
+          <Link href="/shop">Shop NITRO</Link>
+        </Button>
       </section>
     </RevealGroup>
   );

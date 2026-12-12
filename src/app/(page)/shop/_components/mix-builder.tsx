@@ -1,7 +1,7 @@
 "use client";
 
-import { Minus, Plus } from "lucide-react";
-import { useCart } from "@/components/cart-provider";
+import { QuantityStepper } from "@/components/ui/quantity-stepper";
+import { useCart } from "@/components/cart/cart-provider";
 import { Button } from "@/components/ui/button";
 import { products } from "@/lib/products";
 
@@ -22,13 +22,15 @@ export function MixBuilder() {
             <tr data-reveal="lift" key={product.id} className="border-b border-line">
               <th scope="row" className="py-3 font-medium">{product.name}</th>
               <td>${product.cost.toFixed(2)}</td>
-              <td><div className="flex items-center justify-end">
-                <Button variant="ghost" size="icon-xs" disabled={!quantity} aria-label={`Remove one ${product.name} from mix`}
-                  onClick={() => decreaseQuantity(product.name)}><Minus aria-hidden="true" /></Button>
-                <span className="min-w-5 text-center">{quantity}</span>
-                <Button variant="ghost" size="icon-xs" aria-label={`Add one ${product.name} to mix`}
-                  onClick={() => addToCart(product)}><Plus aria-hidden="true" /></Button>
-              </div></td>
+              <td>
+                <QuantityStepper
+                  value={quantity}
+                  decreaseLabel={`Remove one ${product.name} from mix`}
+                  increaseLabel={`Add one ${product.name} to mix`}
+                  onDecrease={() => decreaseQuantity(product.name)}
+                  onIncrease={() => addToCart(product)}
+                />
+              </td>
             </tr>
           );
         })}</tbody>

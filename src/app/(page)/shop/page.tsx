@@ -1,4 +1,4 @@
-import { RevealGroup } from "@/components/reveal-group";
+import { RevealGroup } from "@/components/ui/reveal-group";
 import { pageMetadata } from "@/lib/site";
 import { Suspense } from "react";
 import { ShopFront, ShopShowcase } from "./_components/shop-front";

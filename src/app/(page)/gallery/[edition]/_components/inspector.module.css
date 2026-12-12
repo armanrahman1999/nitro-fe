@@ -19,11 +19,11 @@
   position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%);
   display: flex; padding: 3px; background: #080808; border: 1px solid var(--border);
 }
-.tools button, .editions a {
+.editions a {
   display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
   min-height: 44px; padding: .5rem .75rem; font-size: .875rem; white-space: nowrap;
 }
-.tools button { cursor: pointer; }
+.tools button { padding-inline: .75rem; border-radius: 0; font-weight: 400; }
 .tools button[aria-pressed="true"] { background: var(--foreground); color: var(--on-primary); }
 .details { align-self: center; min-width: 0; padding: clamp(1.35rem, 3.6vw, 4rem); }
 .title { font-size: clamp(2.8rem, 5vw, 5.5rem); line-height: .94; }

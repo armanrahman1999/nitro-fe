@@ -1,8 +1,8 @@
-import { RevealGroup } from "@/components/reveal-group";
+import { RevealGroup } from "@/components/ui/reveal-group";
 import { Outfit } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
-import { Popover } from "radix-ui";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/site";
 import { ScrollingHeroArtwork } from "./_components/scrolling-hero-artwork";
@@ -64,17 +64,18 @@ export default function Home() {
   );
 }
 
-const socialProfiles: { name: string; href?: string }[] = [
-  { name: "Facebook" },
-  { name: "Instagram" },
-  { name: "X" },
-  { name: "LinkedIn" },
+const socialProfiles = [
+  { name: "Facebook", url: process.env.NITRO_FACEBOOK_URL },
+  { name: "Instagram", url: process.env.NITRO_INSTAGRAM_URL },
+  { name: "X", url: process.env.NITRO_X_URL },
+  { name: "LinkedIn", url: process.env.NITRO_LINKEDIN_URL },
 ];
 
 function SocialButtons() {
   return (
     <div className={styles.socials} role="group" aria-label="Social media">
-      {socialProfiles.map(({ name, href }, index) => {
+      {socialProfiles.map(({ name, url }, index) => {
+        const href = url && URL.canParse(url) && new URL(url).protocol === "https:" ? url : undefined;
         const icon = (
           <span
             aria-hidden="true"
@@ -112,8 +113,8 @@ function HeroActions() {
       >
         <Link href="/shop">Buy Now</Link>
       </Button>
-      <Popover.Root>
-        <Popover.Trigger asChild>
+      <Popover>
+        <PopoverTrigger asChild>
           <Button
             variant="outline"
             size="sm"
@@ -121,18 +122,16 @@ function HeroActions() {
           >
             More Info
           </Button>
-        </Popover.Trigger>
-        <Popover.Portal>
-          <Popover.Content
-            aria-label="Product information"
-            sideOffset={12}
-            collisionPadding={16}
-            className="z-40 max-w-64 border bg-popover p-4 text-sm text-popover-foreground"
-          >
-            NITRO is a zero-sugar energy drink.
-          </Popover.Content>
-        </Popover.Portal>
-      </Popover.Root>
+        </PopoverTrigger>
+        <PopoverContent
+          aria-label="Product information"
+          sideOffset={12}
+          collisionPadding={16}
+          className="max-w-64 text-sm"
+        >
+          NITRO is a zero-sugar energy drink.
+        </PopoverContent>
+      </Popover>
     </div>
   );
 }
