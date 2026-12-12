@@ -1,0 +1,46 @@
+.page {
+  max-width: var(--container);
+  margin: auto;
+  padding: calc(var(--topbar-height) + 1rem) var(--gutter) clamp(3rem, 7vw, 7rem);
+}
+.back { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; }
+.back:hover { color: var(--primary); }
+.workspace { display: grid; grid-template-columns: 1.25fr 1fr; margin-top: 1rem; background: var(--bg-elevated); }
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: clamp(25rem, 39vw, 36rem);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 57%, color-mix(in srgb, var(--ink) 23%, #141414), #101010 76%);
+}
+.can { object-fit: contain; transform: translate(2%, -3%) scale(.88); }
+.stage[data-detail="true"] .can { transform: translate(7%, 0) scale(2.6); }
+.tools {
+  position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%);
+  display: flex; padding: 3px; background: #080808; border: 1px solid var(--border);
+}
+.editions a {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  min-height: 44px; padding: .5rem .75rem; font-size: .875rem; white-space: nowrap;
+}
+.tools button { padding-inline: .75rem; border-radius: 0; font-weight: 400; }
+.tools button[aria-pressed="true"] { background: var(--foreground); color: var(--on-primary); }
+.details { align-self: center; min-width: 0; padding: clamp(1.35rem, 3.6vw, 4rem); }
+.title { font-size: clamp(2.8rem, 5vw, 5.5rem); line-height: .94; }
+.description { margin-block: 1.25rem; max-width: 38ch; color: var(--muted-foreground); }
+.editions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.editions a { border: 1px solid var(--border); }
+.editions a:hover, .editions a[aria-current="page"] { border-color: currentColor; }
+.editions a[aria-current="page"] { background: var(--surface); font-weight: 700; }
+.editions span { width: .65rem; height: .65rem; border-radius: 50%; }
+.purchase { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1.5rem; }
+.purchase p, .purchase small { font-size: .875rem; }
+.purchase strong { display: block; font-size: 1.35rem; }
+.purchase small { font-weight: 400; color: var(--muted-foreground); }
+@media (max-width: 767px) {
+  .workspace { grid-template-columns: 1fr; }
+  .stage { min-height: clamp(19rem, 48svh, 29rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .can { transition: transform 420ms var(--ease-snap); }
+}

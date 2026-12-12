@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Exo_2, Inter } from "next/font/google";
-import { Footer } from "@/components/footer";
-import { Topbar } from "@/components/topbar";
-import { CartProvider } from "@/components/cart-provider";
+import { Footer } from "@/components/layout/footer";
+import { Topbar } from "@/components/layout/topbar";
+import { CartProvider } from "@/components/cart/cart-provider";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
+import "./motion.css";
 
 const display = Exo_2({
   subsets: ["latin"],
@@ -19,6 +21,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
+  robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : undefined,
   title: {
     default: "NITRO Energy Drink",
     template: "%s | NITRO",
@@ -28,7 +32,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${inter.variable} dark`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${inter.variable} dark`}>
       {/* Browser extensions can add attributes to body before React hydrates. */}
       <body suppressHydrationWarning>
         <a href="#main" className="skip-link">

@@ -1,0 +1,40 @@
+/* Motion starts on intersection. The server-rendered layout is the resting pose. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-stagger] > :nth-child(2) { --reveal-delay: 65ms; }
+  [data-stagger] > :nth-child(3) { --reveal-delay: 130ms; }
+  [data-stagger] > :nth-child(4) { --reveal-delay: 195ms; }
+  [data-stagger] > :nth-child(5) { --reveal-delay: 260ms; }
+
+  [data-reveal="lift"][data-revealed="true"] {
+    animation: nitro-lift 560ms var(--ease-snap) var(--reveal-delay, 0ms) backwards;
+  }
+  [data-reveal="cut"][data-revealed="true"] {
+    animation: nitro-cut 760ms var(--ease-snap) var(--reveal-delay, 0ms) backwards;
+  }
+  [data-reveal="bank"][data-revealed="true"] {
+    animation: nitro-bank 720ms var(--ease-snap) var(--reveal-delay, 0ms) backwards;
+  }
+  [data-reveal="press"][data-revealed="true"] {
+    transform-origin: 20% 90%;
+    animation: nitro-press 640ms var(--ease-snap) var(--reveal-delay, 0ms) backwards;
+  }
+
+  @keyframes nitro-lift {
+    from { opacity: 0.3; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes nitro-cut {
+    from { clip-path: polygon(0 0, 12% 0, 0 100%, 0 100%); }
+    to { clip-path: polygon(0 0, 116% 0, 100% 100%, 0 100%); }
+  }
+  @keyframes nitro-bank {
+    from { opacity: 0.4; transform: translate(5%, 14px) rotate(6deg) scale(0.93); }
+    72% { transform: rotate(-1deg); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes nitro-press {
+    from { opacity: 0.35; transform: translateY(12%) skewX(-9deg) scaleY(0.78); }
+    70% { transform: skewX(1deg) scaleY(1.025); }
+    to { opacity: 1; transform: none; }
+  }
+}
