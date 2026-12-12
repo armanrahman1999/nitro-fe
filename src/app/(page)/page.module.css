@@ -1,0 +1,306 @@
+.scrollStage {
+  position: relative;
+  height: 180svh;
+}
+
+.scene {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  --progress: 0;
+  background: radial-gradient(ellipse 54% 65% at 50% 48%, #222, #000);
+}
+
+/* The can and lettering share the transition's 912 × 457 coordinate space. */
+.composition {
+  --available-height: calc(100svh - var(--topbar-height));
+  position: absolute;
+  width: min(100%, calc(var(--available-height) * 912 / 457));
+  aspect-ratio: 912 / 457;
+  left: 50%;
+  top: calc(var(--topbar-height) + var(--available-height) / 2);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.backdrop {
+  position: absolute;
+  aspect-ratio: 884 / 920;
+  overflow: hidden;
+  border-radius: calc(100% * 40 / 884) / calc(100% * 40 / 920);
+  opacity: var(--progress);
+  transform: translateX(calc((var(--progress) - 1) * 6%));
+}
+
+@media (aspect-ratio > 1/1) {
+  /* Anchor the photo directly to the 1920px artboard. */
+  .photoLayer {
+    display: contents;
+  }
+
+  .backdrop {
+    --photo-top: max(var(--topbar-height), calc(100vw * 122 / 1920));
+    top: var(--photo-top);
+    left: calc(100% * 64 / 1920);
+    width: min(calc(100% * 884 / 1920), calc((100svh - var(--photo-top)) * 884 / 958));
+  }
+}
+
+.backdropImage {
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+.canTarget {
+  position: absolute;
+  left: 5%;
+  top: 20.8%;
+  width: 96.3%;
+  aspect-ratio: 1090 / 433;
+}
+
+.foreground {
+  z-index: 3;
+}
+
+.history {
+  position: absolute;
+  top: 14.44%;
+  left: 65.13%;
+  width: 30.7%;
+  aspect-ratio: 280 / 316;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--primary);
+}
+
+.historyLine {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+  opacity: var(--line-opacity, 0);
+  transform: translateY(calc((1 - var(--line-opacity, 0)) * 28px));
+}
+
+.artwork {
+  position: relative;
+  /* 80px side insets on the 1920px artboard. Let the mark sit lower on tall screens. */
+  width: min(92.4%, 1760px);
+  aspect-ratio: 1760 / 909;
+  margin-inline: auto;
+  margin-top: max(-13px, calc(45svh - min(26.6vw, 511px)));
+}
+
+.wordmark {
+  position: absolute;
+  inset: 0;
+  /* The slanted letterforms extend past the right edge of the text frame. */
+  transform: translateX(1.7%);
+  mask: url("/hero/nitro-wordmark.svg") center / contain no-repeat;
+  background: radial-gradient(
+    49.35% 49.35% at 54.13% 67.61%,
+    var(--wordmark-shade),
+    var(--primary)
+  );
+  opacity: max(0, calc(1 - 2 * var(--progress)));
+}
+
+.can {
+  /* The horizontal PNG includes 50px of left padding and a baked-in shadow. */
+  position: absolute;
+  left: calc((432 - 50) / 1760 * 100%);
+  top: calc(331 / 909 * 100%);
+  width: calc(1090 / 1760 * 100%);
+  height: auto;
+  transform: translate3d(calc(var(--progress) * var(--travel-x, 0px)), calc(var(--progress) * var(--travel-y, 0px)), 0)
+    scale(calc(1 + var(--progress) * var(--scale-gain, 0)))
+    scaleY(calc(0.954 + var(--progress) * 0.046));
+  transform-origin: center;
+}
+
+.details {
+  position: absolute;
+  z-index: 4;
+  bottom: max(20px, 4svh);
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  gap: 1.5rem;
+  width: min(90.9%, 1744px, 100% - 2 * var(--gutter));
+  opacity: var(--details-opacity, 1);
+  transform: translate3d(-50%, calc(24px * var(--progress)), 0);
+}
+
+.copy {
+  width: min(100%, 464px);
+  min-height: 51px;
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 152fr 160fr;
+  gap: 33px;
+  width: min(345px, 100%);
+}
+
+.socials {
+  display: flex;
+  gap: 32px;
+}
+
+/* The supplied strip contains four 42px icons at 74px intervals. */
+.socialIcon {
+  width: 42px;
+  height: 42px;
+  background: url("/hero/Social media icons.png") no-repeat;
+}
+
+@media (min-width: 64rem) and (orientation: landscape) {
+  .details {
+    grid-template-columns: 1fr 345px 1fr;
+    justify-items: start;
+  }
+
+  .actions {
+    margin-top: 6px;
+  }
+
+  .socials {
+    justify-self: end;
+    margin-top: 2px;
+    margin-right: -1px;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .composition {
+    width: min(100%, calc(var(--available-height) * 4 / 5));
+    aspect-ratio: 4 / 5;
+  }
+
+  .backdrop {
+    left: 3%;
+    top: 9%;
+    width: 68%;
+  }
+
+  .canTarget {
+    left: -2%;
+    top: 36%;
+    width: 110%;
+  }
+
+  .history {
+    top: 50%;
+    left: 51%;
+    width: 46%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wordmark { animation: mark-in 680ms var(--ease-snap) backwards; }
+  .can { animation: can-in 860ms var(--ease-snap) backwards; }
+  .details > * { animation: copy-in 440ms 220ms var(--ease-snap) backwards; }
+  .details > :nth-child(2) { animation-delay: 290ms; }
+  .details > :nth-child(3) { animation-delay: 360ms; }
+
+  /* Individual transforms compose with the scroll-driven transform. */
+  @keyframes mark-in {
+    from { translate: 0 7%; scale: 0.92; }
+    to { translate: 0 0; scale: 1; }
+  }
+  @keyframes can-in {
+    from { translate: 16% -6%; rotate: -9deg; scale: 0.84; }
+    68% { translate: -1% 0; rotate: 1deg; scale: 1.015; }
+    to { translate: 0 0; rotate: 0deg; scale: 1; }
+  }
+  @keyframes copy-in {
+    from { opacity: 0.3; translate: 0 12px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
+/* Keep the scroll transition on portrait tablets, with the copy directly below the artwork. */
+@media (width >= 48rem) and (orientation: portrait) {
+  .scene {
+    display: grid;
+    align-content: center;
+    padding-top: var(--topbar-height);
+  }
+  .artwork { margin-top: 0; }
+  .details {
+    position: relative;
+    inset: auto;
+    margin-inline: auto;
+    text-align: center;
+    transform: translateY(calc(24px * var(--progress)));
+  }
+}
+
+@media (width < 48rem), (pointer: coarse) and (height < 32rem) {
+  .scrollStage { height: auto; }
+  .scene {
+    position: relative;
+    height: auto;
+    display: grid;
+    align-items: center;
+    padding-block: calc(var(--topbar-height) + clamp(3rem, 10svh, 6rem)) 2rem;
+  }
+  .composition { display: none; }
+  .artwork { margin-block: 0 clamp(2.5rem, 6.25svh, 3.75rem); }
+  .can {
+    width: 78%;
+    left: 13%;
+    top: 25%;
+    transform: rotate(-18deg);
+  }
+  .details {
+    position: static;
+    margin-inline: auto;
+    transform: none;
+    gap: 1.5625rem;
+    max-width: 20rem;
+    text-align: center;
+  }
+  .copy { font-size: .875rem; min-height: 0; text-wrap: balance; }
+  .actions { gap: 1rem; }
+  .socials { gap: 1.25rem; }
+  .socialIcon { transform: scale(.76); }
+}
+
+@media (height < 32rem) and (orientation: landscape) and (pointer: coarse),
+  (width < 48rem) and (orientation: landscape) {
+  .scene {
+    grid-template-rows: auto;
+    grid-template-columns: 1.1fr 1fr;
+    padding: calc(var(--topbar-height) + 1rem) 1rem 1rem;
+    gap: 1.25rem;
+  }
+  .artwork { margin-block: 0; }
+  .details { width: 100%; gap: .9375rem; }
+  .actions { gap: .5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop, .historyLine {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .wordmark {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

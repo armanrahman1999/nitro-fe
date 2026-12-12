@@ -15,6 +15,7 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:not-disabled:bg-secondary",
         secondary: "bg-secondary text-secondary-foreground hover:not-disabled:bg-primary",
+        muted: "bg-surface text-foreground hover:not-disabled:bg-secondary hover:not-disabled:text-secondary-foreground",
         outline: "border-input text-foreground hover:border-primary hover:text-primary",
         ghost: "hover:bg-muted hover:text-foreground aria-expanded:bg-muted",
         destructive: "border-destructive text-destructive hover:bg-destructive hover:text-background",
@@ -22,6 +23,7 @@ const buttonVariants = cva(
       },
       size: {
         default: "min-h-12 px-6 py-3",
+        cta: "min-h-12 rounded-none px-5 py-3 text-base font-bold transition-[background-color,color,translate] motion-safe:hover:-translate-y-0.5",
         xs: "min-h-11 px-3 text-xs",
         sm: "min-h-11 px-4",
         lg: "min-h-14 px-8 text-base",

@@ -1,0 +1,149 @@
+.section {
+  display: grid;
+  align-content: center;
+  place-items: center;
+  min-height: 100svh;
+  overflow: clip;
+  background: radial-gradient(ellipse 58% 67% at 50% 48%, #272727, #000);
+}
+
+.lineup {
+  position: relative;
+  overflow-x: clip;
+  isolation: isolate;
+  container-type: inline-size;
+  width: min(100%, 1920px);
+  aspect-ratio: 1920 / 1080;
+}
+
+.product {
+  --depth: var(--scale);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% * 256.621 / 1920);
+  transform: translate(calc(var(--x) - 50%), calc(var(--y) - 100%)) scale(var(--depth));
+  transform-origin: bottom center;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.select {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.can {
+  display: block;
+  position: relative;
+  aspect-ratio: 256.621 / 676.546;
+  transform: scale(0.95);
+  transform-origin: bottom center;
+}
+
+/* Offsets account for transparent padding in each source PNG. */
+.small {
+  --export-width: calc(100% * 235 / 167.655);
+  --export-ratio: 235 / 578;
+  --export-top: calc(-100% * 71 / 442);
+}
+
+.medium {
+  --export-width: calc(100% * 278 / 198);
+  --export-ratio: 278 / 683;
+  --export-top: calc(-100% * 84 / 522);
+}
+
+.large {
+  --export-width: calc(100% * 327 / 256.621);
+  --export-ratio: 327 / 823;
+  --export-top: calc(-100% * 108 / 676.546);
+}
+
+.imageFrame {
+  position: absolute;
+  top: var(--export-top);
+  left: 0;
+  width: var(--export-width);
+  aspect-ratio: var(--export-ratio);
+  pointer-events: none;
+}
+
+.can::before {
+  content: "";
+  position: absolute;
+  inset: auto -4% -2% 0;
+  height: 5%;
+  border-radius: 50%;
+  background: #282828;
+}
+
+.select[aria-pressed="true"] .can::before {
+  background: #888;
+  box-shadow: 0 0 0.85cqw rgb(224 230 0 / 55%);
+}
+
+.caption {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: max-content;
+  display: grid;
+  padding-top: calc(3.75cqw - var(--depth) * 1.5cqw);
+  transform: translateX(-50%) scale(calc(1 / var(--depth)));
+  transform-origin: center top;
+}
+
+.name {
+  font: italic 800 clamp(0.85rem, 1.25cqw, 1.5rem) / 1.2 var(--font-display);
+  text-transform: uppercase;
+}
+
+.attribute {
+  margin-top: 0.45em;
+  color: var(--muted-foreground);
+  font-size: clamp(0.75rem, 0.835cqw, 1rem);
+}
+
+.cost {
+  margin-top: 0.4em;
+  font-size: clamp(0.875rem, 1.25cqw, 1.5rem);
+  font-weight: 800;
+}
+
+@media (width < 64rem), (orientation: portrait) {
+  .section { min-height: 0; }
+}
+
+@media (48rem <= width < 64rem), (width >= 64rem) and (orientation: portrait) {
+  .lineup { margin-bottom: 2rem; }
+  .name, .attribute { font-size: clamp(.875rem, 1.4cqw, 1rem); }
+  .cost { font-size: clamp(1rem, 1.6cqw, 1.25rem); }
+}
+
+@media (width < 48rem) {
+  .lineup {
+    width: min(100%, 540px);
+    /* The centre can ends at y=310. Reserve space for the caption and controls below it. */
+    aspect-ratio: 375 / 310;
+    margin-bottom: 7.25rem;
+  }
+
+  .product {
+    --depth: var(--phone-scale);
+    width: calc(100% * 104 / 375);
+    transform: translate(calc(var(--phone-x) - 50%), calc(var(--phone-y) - 100%)) scale(var(--depth));
+  }
+
+  .caption {
+    opacity: var(--phone-caption-opacity);
+    padding-top: 1rem;
+    pointer-events: none;
+  }
+
+  .select[aria-pressed="true"] .caption { pointer-events: auto; }
+  .name, .cost { font-size: 1.125rem; }
+  .attribute { font-size: .875rem; }
+}

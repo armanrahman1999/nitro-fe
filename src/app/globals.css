@@ -13,6 +13,8 @@
    ========================================================================== */
 
 :root {
+  --topbar-height: clamp(72px, 6.25vw, 120px);
+
   /* color */
   --background: #0a0a0a;
   --foreground: #ffffff;
@@ -23,6 +25,7 @@
 
   /* primary: neon lime */
   --primary: #e0e600;
+  --wordmark-shade: #7d8000;
   --primary-hover: #eef23d;
   --primary-soft: rgb(224 230 0 / 0.12);
   --on-primary: #0a0a0a;
@@ -148,7 +151,11 @@
 
   html {
     background: var(--background);
-    scroll-padding-top: 5rem; /* sticky navbar height */
+    scroll-padding-top: calc(var(--topbar-height) + 0.75rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
   }
 
   body {
@@ -169,6 +176,11 @@
     text-wrap: balance;
   }
 
+  h1 {
+    letter-spacing: -.035em;
+    word-spacing: .06em;
+  }
+
   p { text-wrap: pretty; }
 
   ::selection {
@@ -187,6 +199,24 @@
 }
 
 /* ---------- reusable layout utilities ---------- */
+/* Keep the brand name in the heading while colouring the actual logo with the text. */
+@utility nitro-mark {
+  display: inline-block;
+  width: 3.1em;
+  aspect-ratio: 73 / 17;
+  margin-block: .08em .01em;
+  overflow: hidden;
+  text-indent: 100%;
+  white-space: nowrap;
+  background-color: currentColor;
+  mask: url("/nitro.svg") center / contain no-repeat;
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}
+
 @utility container-nitro {
   width: 100%;
   max-width: var(--container);
@@ -200,11 +230,9 @@
   @media (min-width: 1280px) { padding-block: 8rem; }
 }
 
-/* hero backdrop: soft radial lift behind the can */
+/* Hero backdrop */
 @utility bg-hero {
-  background:
-    radial-gradient(ellipse 60% 50% at 50% 48%, #1d1d1d 0%, transparent 70%),
-    var(--background);
+  background: radial-gradient(ellipse 54% 55% at 50% 48%, #222, #000);
 }
 
 /* ---------- accessibility ---------- */
