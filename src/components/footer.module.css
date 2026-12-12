@@ -31,6 +31,11 @@
 }
 
 .link svg { width: 1em; height: 1em; }
+@media (prefers-reduced-motion: no-preference) {
+  .link svg { transition: transform 180ms var(--ease-snap); }
+  .link:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
+  .base .link:is(:hover, :focus-visible) svg { transform: translateY(-3px); }
+}
 .link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .link:focus-visible { outline: 2px solid currentColor; }
 

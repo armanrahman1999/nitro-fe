@@ -1,3 +1,4 @@
+import { RevealGroup } from "@/components/reveal-group";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function GalleryPage() {
   return (
-    <div className={styles.page}>
+    <RevealGroup className={styles.page}>
       <section className={styles.intro} aria-labelledby="gallery-title">
         <div className={styles.introCopy}>
           <h1 id="gallery-title" className={styles.title}>
@@ -26,13 +27,13 @@ export default function GalleryPage() {
       </section>
 
       <section className={styles.gallery} aria-label="NITRO can gallery">
-        <ul className={styles.grid}>
+        <ul data-stagger className={styles.grid}>
           {products.map((product) => (
             <li
               key={product.name}
               className={`${styles.item} ${styles[product.size]}`}
             >
-              <div className={styles.imageStage}>
+              <div data-reveal="bank" className={styles.imageStage}>
                 <Image
                   src={product.image}
                   alt={`${product.name} energy drink can`}
@@ -42,7 +43,7 @@ export default function GalleryPage() {
                   className={styles.can}
                 />
               </div>
-              <div className={styles.caption}>
+              <div data-reveal="lift" className={styles.caption}>
                 <h2>{product.name}</h2>
                 <p>{product.artwork}</p>
               </div>
@@ -52,7 +53,7 @@ export default function GalleryPage() {
       </section>
 
       <section className="container-nitro section-y grid items-center gap-8 md:grid-cols-2 md:gap-16" aria-labelledby="campaign-title">
-        <Image src="/hero/Hero%20image.png" alt="A footballer advancing with the ball, with streaks of light trailing the boot"
+        <Image data-reveal="cut" src="/hero/Hero%20image.png" alt="A footballer advancing with the ball, with streaks of light trailing the boot"
           width={884} height={920} sizes="(min-width: 768px) 45vw, 90vw" className="w-full" />
         <div>
           <h2 id="campaign-title" className="text-h2">The campaign frame</h2>
@@ -67,6 +68,6 @@ export default function GalleryPage() {
           Shop NITRO
         </Link>
       </section>
-    </div>
+    </RevealGroup>
   );
 }

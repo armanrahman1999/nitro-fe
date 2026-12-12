@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
 import { products } from "@/lib/products";
 import styles from "./shop-front.module.css";
@@ -15,21 +15,6 @@ export function ShopFront() {
     addToCart(selectedProduct);
     setCartOpen(true);
   }
-
-  useEffect(() => {
-    const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]");
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        if (!(entry.target instanceof HTMLElement)) return;
-        entry.target.dataset.revealed = "true";
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.15 });
-
-    revealItems.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <div className={styles.page}>

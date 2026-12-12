@@ -114,6 +114,23 @@
   min-height: 0;
 }
 
+/* A narrow reflection moves over the product print, like turning it under a studio light. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .imageStage { overflow: hidden; }
+  .item:hover .imageStage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(108deg, transparent 38%, rgb(255 255 255 / 12%) 50%, transparent 62%);
+    animation: studio-light 700ms ease-out both;
+  }
+  @keyframes studio-light {
+    from { transform: translateX(-110%); }
+    to { transform: translateX(110%); }
+  }
+}
+
 .can {
   object-fit: contain;
   transition: transform 280ms var(--ease-snap);

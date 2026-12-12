@@ -4,6 +4,7 @@ import { Footer } from "@/components/footer";
 import { Topbar } from "@/components/topbar";
 import { CartProvider } from "@/components/cart-provider";
 import "./globals.css";
+import "./motion.css";
 
 const display = Exo_2({
   subsets: ["latin"],

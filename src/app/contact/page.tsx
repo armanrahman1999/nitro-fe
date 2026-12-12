@@ -1,3 +1,4 @@
+import { RevealGroup } from "@/components/reveal-group";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className={styles.page}>
+    <RevealGroup className={styles.page}>
       <div className={styles.layout}>
         <aside className={styles.visual} aria-label="NITRO energy drink">
           <div className={styles.canStage}>
@@ -37,8 +38,8 @@ export default function ContactPage() {
         </section>
       </div>
       <section className="container-nitro section-y grid gap-8 md:grid-cols-2 md:gap-16" aria-labelledby="contact-help">
-        <h2 id="contact-help" className="text-h2">Quick answers</h2>
-        <div className="grid content-start">
+        <h2 data-reveal="press" id="contact-help" className="text-h2">Quick answers</h2>
+        <div className={`${styles.answers} grid content-start`}>
           <details className="border-b border-line py-2">
             <summary className="cursor-pointer py-3 font-semibold">Which blue can am I looking at?</summary>
             <p className="pb-4">Sky has a bright cyan bolt. Blue has a darker, violet-blue bolt. The <Link href="/gallery" className="text-primary underline">can gallery</Link> shows both labels.</p>
@@ -53,6 +54,6 @@ export default function ContactPage() {
           </details>
         </div>
       </section>
-    </div>
+    </RevealGroup>
   );
 }

@@ -29,8 +29,9 @@ export function CartPopover() {
         >
           <ShoppingBag aria-hidden="true" className="size-5" />
           <span
+            key={itemCount}
             aria-hidden="true"
-            className="absolute -right-1 -top-1 grid size-5 place-items-center bg-primary text-[13px] font-semibold text-on-primary"
+            className="absolute -right-1 -top-1 grid size-5 place-items-center bg-primary text-[13px] font-semibold text-on-primary motion-safe:animate-in motion-safe:zoom-in-75"
           >
             {itemCount}
           </span>
@@ -42,7 +43,7 @@ export function CartPopover() {
           align="end"
           sideOffset={8}
           collisionPadding={16}
-          className="z-50 w-[min(22rem,calc(100vw-2rem))] border bg-popover p-5 text-popover-foreground"
+          className="z-50 w-[min(22rem,calc(100vw-2rem))] origin-[var(--radix-popover-content-transform-origin)] border bg-popover p-5 text-popover-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95"
         >
           <div className="mb-5 flex items-center justify-between gap-4">
             <h2 className="text-xl font-semibold">Your cart</h2>

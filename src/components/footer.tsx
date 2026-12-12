@@ -1,3 +1,4 @@
+import { RevealGroup } from "@/components/reveal-group";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,7 +7,7 @@ import styles from "./footer.module.css";
 export function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.panel}>
+      <RevealGroup className={styles.panel}>
         <div className={styles.info}>
           <p><strong>NITRO Energy Drink</strong><br />Since 2002</p>
           <p>Zero sugar<br />High intensity</p>
@@ -15,6 +16,7 @@ export function Footer() {
           </Link>
         </div>
         <Image
+          data-reveal="cut"
           src="/nitro.svg"
           alt="NITRO"
           width={730}
@@ -27,7 +29,7 @@ export function Footer() {
             Back to top <ArrowUp aria-hidden="true" />
           </a>
         </div>
-      </div>
+      </RevealGroup>
     </footer>
   );
 }

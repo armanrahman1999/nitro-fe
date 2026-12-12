@@ -1,3 +1,4 @@
+import { RevealGroup } from "@/components/reveal-group";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,7 +18,7 @@ const facts = [
 
 export default function AboutPage() {
   return (
-    <div className={styles.page}>
+    <RevealGroup className={styles.page}>
       <section className={styles.hero} aria-labelledby="about-title">
         <div className={styles.heroTop}>
           <div className={styles.heroCopy}>
@@ -48,14 +49,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className={styles.facts} aria-label="About NITRO">
+      <section data-stagger className={styles.facts} aria-label="About NITRO">
         {facts.map((fact) => (
           <article
             key={fact.title}
             className={`${styles.fact} ${styles[fact.className]}`}
           >
             <p className={styles.factTitle}>{fact.title}</p>
-            <h2 className={styles.factValue}>{fact.value}</h2>
+            <h2 data-reveal="press" className={styles.factValue}>{fact.value}</h2>
           </article>
         ))}
         <p className={styles.factCaption}>
@@ -70,7 +71,7 @@ export default function AboutPage() {
           <p className="mt-4 max-w-prose text-muted-foreground">Green carries the lime used in the NITRO wordmark. Beside it, the other editions shift the same drawing into amber, red, cyan and violet. The shape ties the family together even when the names are out of view.</p>
           <Link href="/gallery" className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary underline">See the artwork up close</Link>
         </div>
-        <Image src="/hero/Can.png" alt="Side view of Nitro Green showing its lime bolt and slanted lettering"
+        <Image data-reveal="bank" src="/hero/Can.png" alt="Side view of Nitro Green showing its lime bolt and slanted lettering"
           width={1090} height={433} sizes="(min-width: 768px) 47vw, 90vw" className="w-full" />
       </section>
 
@@ -79,9 +80,9 @@ export default function AboutPage() {
           <h2 id="lineup-title">Five cans. One NITRO lineup.</h2>
           <p>Explore the names and colours in the current lineup.</p>
         </div>
-        <ul className={styles.products}>
+        <ul data-stagger className={styles.products}>
           {products.map((product) => (
-            <li key={product.name} className={styles.product}>
+            <li data-reveal="bank" key={product.name} className={styles.product}>
               <div className={styles.productImage}>
                 <Image
                   src={product.image}
@@ -99,6 +100,6 @@ export default function AboutPage() {
           Explore the shop
         </Link>
       </section>
-    </div>
+    </RevealGroup>
   );
 }
