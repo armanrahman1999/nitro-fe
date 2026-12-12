@@ -1,0 +1,180 @@
+.page {
+  padding-top: var(--topbar-height);
+  background: var(--background);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  width: min(100%, 1680px);
+  min-height: calc(100svh - var(--topbar-height));
+  margin-inline: auto;
+}
+
+.visual {
+  position: sticky;
+  top: var(--topbar-height);
+  display: flex;
+  height: calc(100svh - var(--topbar-height));
+  min-height: 480px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.canStage {
+  position: relative;
+  width: min(80%, 620px);
+  aspect-ratio: 1;
+}
+
+.can {
+  object-fit: contain;
+  animation: can-arrive 750ms var(--ease-snap) both;
+}
+
+.visualCaption {
+  position: absolute;
+  bottom: 1.5rem;
+  left: var(--gutter);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.content {
+  display: grid;
+  align-items: center;
+  padding: clamp(2rem, 6vw, 6rem);
+}
+
+.contentInner {
+  width: min(100%, 560px);
+  margin-inline: auto;
+}
+
+.title {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+.description {
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--bg-elevated);
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 400;
+}
+
+.field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.submit {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--primary);
+  color: var(--on-primary);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.submit:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.disclaimer {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@keyframes can-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 767px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visual {
+    position: relative;
+    top: auto;
+    height: min(48svh, 420px);
+    min-height: 280px;
+  }
+
+  .canStage {
+    width: min(72%, 330px);
+  }
+
+  .visualCaption {
+    bottom: 0.75rem;
+  }
+
+  .content {
+    padding: 3rem var(--gutter) 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .can,
+  .submit {
+    animation: none;
+    transition: none;
+  }
+}

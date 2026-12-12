@@ -1,4 +1,6 @@
 import { Outfit } from "next/font/google";
+import Image from "next/image";
+import Link from "next/link";
 import { Popover } from "radix-ui";
 import { Button } from "@/components/ui/button";
 import { ScrollingHeroArtwork } from "../_components/scrolling-hero-artwork";
@@ -17,14 +19,39 @@ export default function Home() {
       <ScrollingHeroArtwork>
         <div className={styles.details} data-hero-details>
           <p className={`${outfit.className} ${styles.copy}`}>
-            Worem ipsum dolor sit amet, consectetur adipiscing elit. Nunc
-            vulputate libero et velit interdum, ac.
+            NITRO energy drink. Zero sugar, five colours and a lightning bolt
+            you can spot across the room.
           </p>
           <HeroActions />
           <SocialButtons />
         </div>
       </ScrollingHeroArtwork>
       <ProductLineup />
+      <section className="bg-elevated" aria-labelledby="home-story">
+        <div className="container-nitro section-y grid items-center gap-8 md:grid-cols-2 md:gap-16">
+          <Image src="/hero/Hero%20image.png" alt="Footballer moving the ball across the pitch in black and white"
+            width={884} height={920} sizes="(min-width: 768px) 45vw, 90vw"
+            className="aspect-[5/4] w-full object-cover object-bottom" />
+          <div>
+            <h2 id="home-story" className="text-h2">From the pitch to the can</h2>
+            <p className="mt-5 max-w-prose text-lg">A boot cuts across the grass. A bolt cuts across the label. Look closely at NITRO’s football imagery and you’ll find the same sharp diagonal on all five cans.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button asChild><Link href="/about">The NITRO story</Link></Button>
+              <Button asChild variant="outline"><Link href="/gallery">View the artwork</Link></Button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="container-nitro section-y grid gap-8 md:grid-cols-2" aria-labelledby="home-guide">
+        <h2 id="home-guide" className="text-h2">Before you pick a can</h2>
+        <div className="grid gap-6">
+          <div><h3 className="text-xl">What do the colours mean?</h3>
+            <p className="mt-2 text-muted-foreground">Colour identifies each edition. CNG has gold artwork, Sky is cyan, and Blue has a violet edge. All five carry the zero-sugar label.</p></div>
+          <div><h3 className="text-xl">How do the prices compare?</h3>
+            <p className="mt-2 text-muted-foreground">See the individual price of each can and the cost of a mixed selection in the shop.</p>
+            <Link href="/shop#compare" className="inline-flex min-h-11 items-center font-semibold text-primary underline">Compare the cans</Link></div>
+        </div>
+      </section>
     </div>
   );
 }
@@ -70,13 +97,12 @@ function HeroActions() {
   return (
     <div className={styles.actions}>
       <Button
+        asChild
         variant="secondary"
         size="sm"
-        disabled
-        title="Shopping coming soon"
-        className="rounded-none font-medium disabled:opacity-100"
+        className="rounded-none font-medium"
       >
-        Buy Now
+        <Link href="/shop">Buy Now</Link>
       </Button>
       <Popover.Root>
         <Popover.Trigger asChild>
