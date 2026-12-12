@@ -4,42 +4,8 @@ import Link from "next/link";
 import { Popover } from "radix-ui";
 import { Button } from "@/components/ui/button";
 import { CartPopover } from "@/components/cart-popover";
+import { Navigation } from "./navigation";
 import styles from "./topbar.module.css";
-
-const navigation = [
-  { label: "Home", href: "/" },
-  { label: "Shop", href: "/shop" },
-  { label: "About", href: "/about" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Contact", href: "/contact" },
-];
-
-function Navigation({ mobile = false }: { mobile?: boolean }) {
-  return (
-    <nav
-      aria-label="Primary"
-      className={mobile ? "flex flex-col" : `${styles.links} hidden md:flex`}
-    >
-      {navigation.map(({ label, href }) => {
-        const link = (
-          <Link
-            key={label}
-            href={href}
-            className="flex min-h-11 items-center transition-colors hover:text-primary"
-          >
-            {label}
-          </Link>
-        );
-
-        return mobile ? (
-          <Popover.Close key={label} asChild>
-            {link}
-          </Popover.Close>
-        ) : link;
-      })}
-    </nav>
-  );
-}
 
 export function Topbar() {
   return (
@@ -71,7 +37,7 @@ export function Topbar() {
                 variant="ghost"
                 size="icon-sm"
                 aria-label="Menu"
-                className="md:hidden"
+                className="size-11 md:hidden"
               >
                 <Menu className="size-6" />
               </Button>

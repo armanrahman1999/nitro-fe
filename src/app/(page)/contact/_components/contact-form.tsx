@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import styles from "../page.module.css";
 
 const enquiryTopics = {
@@ -58,16 +60,16 @@ export function ContactForm({ contactAddress }: { contactAddress: string }) {
       </label>
       <label className={styles.field}>
         <span>Message</span>
-        <span id="message-guidance" className="text-sm font-normal text-muted-foreground" aria-live="polite">{enquiryTopics[topic]}</span>
-        <textarea aria-describedby="message-guidance" name="message" required rows={5} />
+        <textarea aria-describedby="message-guidance" name="message" required rows={3} />
       </label>
-      <button className={styles.submit} type="submit">
-        Open email draft
-      </button>
-      <p className={styles.disclaimer}>
+      <p id="message-guidance" className={styles.hint} aria-live="polite">{enquiryTopics[topic]}</p>
+      <Button className={styles.submit} type="submit" aria-describedby="email-delivery">
+        Open email draft <ArrowUpRight aria-hidden="true" />
+      </Button>
+      <p className={styles.disclaimer} id="email-delivery">
         {contactAddress
-          ? `Your email app will open a draft addressed to ${contactAddress} for you to review and send.`
-          : "Your email app will open a draft. Add your NITRO contact’s email address before sending."}
+          ? `Review and send your email to ${contactAddress} in your email app.`
+          : "Add your NITRO contact’s address in your email app before sending."}
       </p>
     </form>
   );

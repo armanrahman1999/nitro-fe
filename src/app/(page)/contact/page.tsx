@@ -15,27 +15,18 @@ export default function ContactPage() {
   return (
     <RevealGroup className={styles.page}>
       <div className={styles.layout}>
-        <aside className={styles.visual} aria-label="NITRO energy drink">
-          <div className={styles.canStage}>
-            <Image
-              src="/hero/nitro-green.png"
-              alt="Nitro Green energy drink can"
-              fill
-              sizes="(max-width: 767px) 100vw, 48vw"
-              preload
-              className={styles.can}
-            />
-          </div>
-          <p className={styles.visualCaption}>NITRO energy drink</p>
-        </aside>
+        <div className={styles.pattern} aria-hidden="true">
+          {Array.from({ length: 14 }, (_, row) => (
+            <div className={styles.row} key={row}>
+              {Array.from({ length: 15 }, (_, column) => <span key={column} />)}
+            </div>
+          ))}
+        </div>
         <section className={styles.content} aria-labelledby="contact-title">
-          <div className={styles.contentInner}>
-            <h1 id="contact-title" className={styles.title}>Contact NITRO</h1>
-            <p className={styles.description}>
-              Have a question about a can, a retail enquiry or an event in mind? Choose a topic to prepare your email.
-            </p>
-            <ContactForm contactAddress={process.env.NITRO_CONTACT_EMAIL?.trim() || ""} />
-          </div>
+          <h1 id="contact-title" className={styles.title}>
+            Contact <Image src="/nitro.svg" alt="NITRO" width={219} height={51} />
+          </h1>
+          <ContactForm contactAddress={process.env.NITRO_CONTACT_EMAIL?.trim() || ""} />
         </section>
       </div>
       <section className="container-nitro section-y grid gap-8 md:grid-cols-2 md:gap-16" aria-labelledby="contact-help">
