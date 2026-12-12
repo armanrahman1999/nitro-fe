@@ -1,6 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useEffect, useRef, useState } from "react";
 import { products } from "@/lib/products";
 import styles from "./product-lineup.module.css";
@@ -70,6 +73,21 @@ export function ProductLineup() {
           </li>
         ))}
       </ul>
+      <div role="group" aria-label="Explore the lineup" className="mb-8 flex items-center gap-2">
+        <Button variant="outline" size="icon" aria-label="Previous edition"
+          onClick={(event) => select(wrapPosition(selected - 1), event.timeStamp)}>
+          <ArrowLeft aria-hidden="true" />
+        </Button>
+        <Button asChild className="min-w-44">
+          <Link href={`/gallery/${products[selected].id}`}>
+            Inspect {products[selected].name} <ArrowUpRight aria-hidden="true" />
+          </Link>
+        </Button>
+        <Button variant="outline" size="icon" aria-label="Next edition"
+          onClick={(event) => select(wrapPosition(selected + 1), event.timeStamp)}>
+          <ArrowRight aria-hidden="true" />
+        </Button>
+      </div>
     </section>
   );
 }

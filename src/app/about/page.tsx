@@ -92,7 +92,7 @@ export default function AboutPage() {
                   loading="lazy"
                 />
               </div>
-              <h3>{product.name}</h3>
+              <h3><Link className="inline-flex min-h-11 items-center gap-2 hover:underline" href={`/gallery/${product.id}`}>{product.name}<span aria-hidden="true">↗</span></Link></h3>
             </li>
           ))}
         </ul>

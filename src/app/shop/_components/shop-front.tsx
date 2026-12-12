@@ -1,14 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { RevealGroup } from "@/components/reveal-group";
 import { useCart } from "@/components/cart-provider";
-import { products } from "@/lib/products";
+import { findEdition, products, type Product } from "@/lib/products";
 import styles from "./shop-front.module.css";
 
 export function ShopFront() {
-  const [selectedIndex, setSelectedIndex] = useState(2);
-  const selectedProduct = products[selectedIndex];
+  const params = useSearchParams();
+  return <ShopShowcase selectedProduct={findEdition(params.get("edition") ?? "") ?? products[2]} />;
+}
+
+export function ShopShowcase({ selectedProduct }: { selectedProduct: Product }) {
   const { addToCart, setCartOpen } = useCart();
 
   function buySelectedProduct() {
@@ -17,7 +22,7 @@ export function ShopFront() {
   }
 
   return (
-    <div className={styles.page}>
+    <RevealGroup className={styles.page}>
       <section className={styles.hero} aria-labelledby="shop-title">
         <div className={styles.heroInner}>
           <div className={styles.intro}>
@@ -77,15 +82,14 @@ export function ShopFront() {
             <p>Select a can to preview it.</p>
           </div>
           <ul className={styles.productList}>
-            {products.map((product, index) => (
+            {products.map((product) => (
               <li key={product.name} className={styles.productItem}>
-                <button
-                  type="button"
+                <Link
+                  href={`/shop?edition=${product.id}#shop-title`}
                   className={`${styles.productChoice} ${styles[product.size]}`}
                   data-reveal
                   aria-label={`${product.name}, ${product.attribute}, ${product.cost.toFixed(2)} dollars`}
-                  aria-pressed={selectedIndex === index}
-                  onClick={() => setSelectedIndex(index)}
+                  aria-current={selectedProduct.id === product.id ? "true" : undefined}
                 >
                   <span className={styles.choiceImage}>
                     <Image
@@ -99,12 +103,12 @@ export function ShopFront() {
                   </span>
                   <span className={styles.choiceName}>{product.name}</span>
                   <span className={styles.choicePrice}>{product.cost.toFixed(2)} $</span>
-                </button>
+                </Link>
               </li>
             ))}
           </ul>
         </div>
       </section>
-    </div>
+    </RevealGroup>
   );
 }

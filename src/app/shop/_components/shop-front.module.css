@@ -275,11 +275,11 @@
     transform 180ms var(--ease-snap);
 }
 
-.productChoice[aria-pressed="false"] {
+.productChoice:not([aria-current]) {
   opacity: 0.56;
 }
 
-.productChoice[aria-pressed="true"] {
+.productChoice[aria-current="true"] {
   transform: translateY(-8px);
 }
 
@@ -337,7 +337,7 @@
   font-weight: 700;
 }
 
-.productChoice[aria-pressed="true"] .choiceName {
+.productChoice[aria-current="true"] .choiceName {
   color: var(--primary);
 }
 

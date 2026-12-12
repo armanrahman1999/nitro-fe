@@ -165,10 +165,12 @@
 }
 
 .caption {
-  position: relative;
-  z-index: 1;
   padding-top: 1rem;
 }
+
+.cardTitle { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.inspect { position: absolute; inset: 0; z-index: 2; }
+.item:focus-within { outline: 3px solid var(--foreground); outline-offset: -4px; }
 
 .caption h2 {
   font-size: clamp(1.25rem, 2vw, 1.75rem);

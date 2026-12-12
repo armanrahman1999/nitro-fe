@@ -44,9 +44,10 @@ export default function GalleryPage() {
                 />
               </div>
               <div data-reveal="lift" className={styles.caption}>
-                <h2>{product.name}</h2>
+                <h2 className={styles.cardTitle}>{product.name}<span aria-hidden="true">↗</span></h2>
                 <p>{product.artwork}</p>
               </div>
+              <Link className={styles.inspect} href={`/gallery/${product.id}`} aria-label={`Inspect ${product.name} artwork`} />
             </li>
           ))}
         </ul>
