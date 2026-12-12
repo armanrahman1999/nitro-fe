@@ -1,28 +1,39 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { ShoppingBag, X } from "lucide-react";
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import { QuantityStepper } from "@/components/ui/quantity-stepper";
 import { useCart } from "@/components/cart/cart-provider";
+import { formatPrice } from "@/lib/products";
 
 export function CartPopover() {
   const [receipt, setReceipt] = useState<string | null>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
   const {
     items,
     itemCount,
     total,
     isCartOpen,
     setCartOpen,
-    increaseQuantity,
+    addToCart,
     decreaseQuantity,
     clearCart,
   } = useCart();
 
   if (!itemCount && !isCartOpen) return null;
+
+  const count = `${itemCount} ${itemCount === 1 ? "can" : "cans"}`;
+
+  function confirmDemoOrder() {
+    setReceipt(`${count} · ${formatPrice(total)}. No payment or delivery was requested.`);
+    closeButton.current?.focus();
+    clearCart();
+  }
 
   return (
     <Popover open={isCartOpen} onOpenChange={(open) => {
@@ -40,7 +51,7 @@ export function CartPopover() {
           <span
             key={itemCount}
             aria-hidden="true"
-            className="absolute -right-1 -top-1 grid size-5 place-items-center bg-primary text-[13px] font-semibold text-on-primary motion-safe:animate-in motion-safe:zoom-in-75"
+            className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center bg-primary px-1 text-[13px] font-semibold text-on-primary tabular-nums motion-safe:animate-in motion-safe:zoom-in-75"
           >
             {itemCount}
           </span>
@@ -50,35 +61,46 @@ export function CartPopover() {
         aria-label="Shopping cart"
         align="end"
         collisionPadding={16}
-        className="max-h-[var(--radix-popover-content-available-height)] w-[min(25rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain"
+        onOpenAutoFocus={() => {
+          opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        }}
+        onCloseAutoFocus={(event) => {
+          // The Shop buttons can open the cart without using the header trigger.
+          const target = opener.current;
+          if (document.activeElement === document.body && target?.isConnected && !target.matches("body, :disabled")) {
+            event.preventDefault();
+            target.focus({ preventScroll: true });
+          }
+        }}
+        className="max-h-[var(--radix-popover-content-available-height)] w-[min(25rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain shadow-xl"
       >
-        <div className="mb-5 flex items-center justify-between gap-4">
-          <h2 className="text-xl font-semibold">{receipt ? "Demo order complete" : "Your cart"}</h2>
+        <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
+          <h2 className="text-2xl leading-tight">{receipt ? "Demo order complete" : "Your cart"}</h2>
           <PopoverClose asChild>
-            <Button variant="ghost" size="icon-xs" aria-label="Close cart">
+            <Button ref={closeButton} variant="ghost" size="icon-sm" aria-label="Close cart">
               <X aria-hidden="true" />
             </Button>
           </PopoverClose>
         </div>
 
         {items.length === 0 ? (
-          <div className="grid gap-4">
-            <p role="status">{receipt ?? "Your cart is empty."}</p>
+          <div className="grid gap-5 pt-5">
+            <p role="status" className="tabular-nums">{receipt ?? "Your cart is empty."}</p>
             <PopoverClose asChild>
               <Button asChild>
-                <Link href="/shop">Browse the lineup</Link>
+                <Link href="/shop#lineup">Browse the lineup</Link>
               </Button>
             </PopoverClose>
           </div>
         ) : (
           <>
-            <ul className="grid gap-4">
+            <ul className="divide-y divide-line">
               {items.map(({ product, quantity }) => (
                 <li
                   key={product.name}
-                  className="flex items-center gap-3"
+                  className="flex items-center gap-3 py-3"
                 >
-                  <div className="relative size-10 shrink-0 bg-surface max-[23rem]:hidden sm:size-14">
+                  <div className="relative h-16 w-11 shrink-0 bg-surface max-[23rem]:hidden">
                     <Image
                       src={product.image}
                       alt=""
@@ -89,38 +111,40 @@ export function CartPopover() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">{product.name}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {product.cost.toFixed(2)} $ each
+                    <p className="text-sm text-muted-foreground tabular-nums">
+                      {formatPrice(product.cost)} each
                     </p>
                   </div>
-                  <QuantityStepper
-                    value={quantity}
-                    decreaseLabel={`Remove one ${product.name}`}
-                    increaseLabel={`Add one ${product.name}`}
-                    onDecrease={() => decreaseQuantity(product.name)}
-                    onIncrease={() => increaseQuantity(product.name)}
-                  />
+                  <div className="bg-background ring-1 ring-line">
+                    <QuantityStepper
+                      value={quantity}
+                      decreaseLabel={`Remove one ${product.name}`}
+                      increaseLabel={`Add one ${product.name}`}
+                      onDecrease={() => {
+                        if (quantity === 1) closeButton.current?.focus();
+                        decreaseQuantity(product.name);
+                      }}
+                      onIncrease={() => addToCart(product)}
+                    />
+                  </div>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-5 flex justify-between bg-surface p-3 text-lg font-semibold">
-              <span>Total</span>
-              <span>{total.toFixed(2)} $</span>
+            <div role="status" aria-atomic="true" className="flex flex-wrap items-center justify-between gap-2 border-t border-line py-4 tabular-nums">
+              <span className="font-semibold">Total <span className="font-normal text-muted-foreground">({count})</span></span>
+              <strong className="text-xl">{formatPrice(total)}</strong>
             </div>
             <Button
-              className="mt-4 w-full"
+              className="w-full"
               type="button"
-              onClick={() => {
-                setReceipt(`${itemCount} ${itemCount === 1 ? "can" : "cans"} · $${total.toFixed(2)}. This was a demo. No payment or delivery was requested.`);
-                clearCart();
-              }}
+              onClick={confirmDemoOrder}
               aria-describedby="checkout-status"
             >
               Confirm demo order
             </Button>
-            <p id="checkout-status" className="mt-3 text-sm text-muted-foreground">
-              Practice checkout. No payment or delivery.
+            <p id="checkout-status" className="mt-3 text-center text-sm text-muted-foreground">
+              No payment or delivery.
             </p>
           </>
         )}

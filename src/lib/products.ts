@@ -13,6 +13,10 @@ export const products = [
 
 export type Product = (typeof products)[number];
 
+export function formatPrice(cost: number) {
+  return `$${cost.toFixed(2)}`;
+}
+
 export function findEdition(id: string) {
   return products.find((product) => product.id === id);
 }

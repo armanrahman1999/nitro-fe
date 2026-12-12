@@ -22,7 +22,6 @@ type CartContextValue = {
   isCartOpen: boolean;
   setCartOpen: (open: boolean) => void;
   addToCart: (product: Product) => void;
-  increaseQuantity: (productName: Product["name"]) => void;
   decreaseQuantity: (productName: Product["name"]) => void;
   clearCart: () => void;
 };
@@ -48,16 +47,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const increaseQuantity = useCallback((productName: Product["name"]) => {
-    setItems((current) =>
-      current.map((item) =>
-        item.product.name === productName
-          ? { ...item, quantity: item.quantity + 1 }
-          : item,
-      ),
-    );
-  }, []);
-
   const decreaseQuantity = useCallback((productName: Product["name"]) => {
     setItems((current) =>
       current.flatMap((item) => {
@@ -73,17 +62,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
       items,
       itemCount: items.reduce((count, item) => count + item.quantity, 0),
       total: items.reduce(
-        (sum, item) => sum + item.product.cost * item.quantity,
+        (cents, item) => cents + Math.round(item.product.cost * 100) * item.quantity,
         0,
-      ),
+      ) / 100,
       isCartOpen,
       setCartOpen,
       addToCart,
-      increaseQuantity,
       decreaseQuantity,
       clearCart: () => setItems([]),
     }),
-    [items, isCartOpen, addToCart, increaseQuantity, decreaseQuantity],
+    [items, isCartOpen, addToCart, decreaseQuantity],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

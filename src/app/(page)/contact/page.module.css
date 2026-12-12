@@ -102,7 +102,7 @@
 .field:has(select),
 .field:has(textarea),
 .hint,
-.submit,
+.actions,
 .disclaimer {
   grid-column: 1 / -1;
 }
@@ -117,7 +117,20 @@
 }
 
 .disclaimer { text-align: center; overflow-wrap: anywhere; }
-.submit { border-radius: 0; font-size: 1rem; }
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .75rem;
+}
+
+.actions button {
+  padding-inline: 1rem;
+  border-radius: 0;
+  white-space: normal;
+}
+
+.actions [type="submit"] { font-size: 1rem; }
 
 @media (max-width: 36rem) {
   .pattern { inset-block: 0; align-content: start; }
@@ -125,6 +138,13 @@
   .content { padding: 1.25rem 1rem; }
   .form { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
   .title { font-size: clamp(1.65rem, 9.4vw, 3rem); }
+}
+
+@media (max-width: 26rem) {
+  .actions { gap: .5rem; }
+  .actions button { padding-inline: .5rem; }
+  .actions [type="submit"] { font-size: .875rem; }
+  .actions svg { display: none; }
 }
 
 .answers summary {
