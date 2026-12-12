@@ -1,14 +1,15 @@
 import { RevealGroup } from "@/components/reveal-group";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { products } from "@/lib/products";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Get to know NITRO: zero sugar, high intensity, since 2002.",
-};
+export const metadata = pageMetadata(
+  "/about",
+  "About NITRO Energy Drink",
+  "Discover NITRO’s story since 2002 and the lightning bolt that connects its five zero-sugar energy drink designs.",
+);
 
 const facts = [
   { title: "Since", value: "2002", className: "year" },
@@ -36,7 +37,7 @@ export default function AboutPage() {
               alt=""
               fill
               sizes="(max-width: 767px) 65vw, 36vw"
-              priority
+              preload
               className={styles.heroCan}
             />
           </div>

@@ -21,16 +21,20 @@ export function ScrollingHeroArtwork({ children }: { children: ReactNode }) {
     if (!stage || !scene || !can || !target || !artwork) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobile = window.matchMedia("(width < 48rem), (pointer: coarse) and (height < 32rem)");
     const lines = scene.querySelectorAll<SVGSVGElement>("[data-statement-line]");
     const details = scene.querySelector<HTMLElement>("[data-hero-details]");
     let frame = 0;
+    let distance = 1;
+    let stageTop = 0;
+    let previous = -1;
 
     const paint = () => {
       frame = 0;
-      const distance = Math.max(1, stage.offsetHeight - scene.offsetHeight);
-      const fraction = Math.min(1, Math.max(0, -stage.getBoundingClientRect().top / distance));
-      // Reduced motion still exposes both compositions, with a single cut between them.
-      const progress = reducedMotion.matches ? Number(fraction >= 0.5) : fraction;
+      const fraction = mobile.matches ? 0 : Math.min(1, Math.max(0, (window.scrollY - stageTop) / distance));
+      const progress = reducedMotion.matches ? Number(fraction >= 0.5) : fraction * fraction * (3 - 2 * fraction);
+      if (previous === progress) return;
+      previous = progress;
       scene.style.setProperty("--progress", String(progress));
       const detailsOpacity = Math.max(0, 1 - progress / 0.3);
       scene.style.setProperty("--details-opacity", String(detailsOpacity));
@@ -39,10 +43,16 @@ export function ScrollingHeroArtwork({ children }: { children: ReactNode }) {
         const reveal = Math.max(0, (progress - start) / (1 - start));
         line.style.setProperty("--line-opacity", String(1 - (1 - reveal) ** 3));
       });
-      if (details) details.inert = detailsOpacity === 0;
+      if (details && details.inert !== (detailsOpacity === 0)) details.inert = detailsOpacity === 0;
     };
 
     const measure = () => {
+      if (mobile.matches) {
+        schedule();
+        return;
+      }
+      stageTop = stage.getBoundingClientRect().top + window.scrollY;
+      distance = Math.max(1, stage.offsetHeight - scene.offsetHeight);
       const start = artwork.getBoundingClientRect();
       const end = target.getBoundingClientRect();
       if (!can.offsetWidth) return;
@@ -62,12 +72,18 @@ export function ScrollingHeroArtwork({ children }: { children: ReactNode }) {
     observer.observe(scene);
     observer.observe(can);
     observer.observe(target);
-    measure();
-    window.addEventListener("scroll", schedule, { passive: true });
+    const updateViewport = () => {
+      window.removeEventListener("scroll", schedule);
+      if (!mobile.matches) window.addEventListener("scroll", schedule, { passive: true });
+      measure();
+    };
+    updateViewport();
+    mobile.addEventListener("change", updateViewport);
     reducedMotion.addEventListener("change", schedule);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      mobile.removeEventListener("change", updateViewport);
       window.removeEventListener("scroll", schedule);
       reducedMotion.removeEventListener("change", schedule);
     };
@@ -89,7 +105,7 @@ export function ScrollingHeroArtwork({ children }: { children: ReactNode }) {
         </div>
         <div className={styles.artwork}>
           <h1 className={styles.wordmark}>
-            <span className="sr-only">NITRO</span>
+            <span className="sr-only">NITRO zero-sugar energy drinks</span>
           </h1>
           <Image
             ref={canRef}
@@ -98,7 +114,8 @@ export function ScrollingHeroArtwork({ children }: { children: ReactNode }) {
             alt="Black NITRO energy drink can with a neon lime lightning bolt"
             width={1090}
             height={433}
-            sizes="(max-aspect-ratio: 1/1) 110vw, 96.3vw"
+            sizes="(max-width: 767px) 86vw, (max-aspect-ratio: 1/1) 110vw, 96.3vw"
+            fetchPriority="high"
             preload
           />
         </div>

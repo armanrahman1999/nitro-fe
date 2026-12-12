@@ -4,9 +4,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { Popover } from "radix-ui";
 import { Button } from "@/components/ui/button";
+import { pageMetadata } from "@/lib/site";
 import { ScrollingHeroArtwork } from "../_components/scrolling-hero-artwork";
 import { ProductLineup } from "../_components/product-lineup";
 import styles from "./page.module.css";
+
+export const metadata = pageMetadata(
+  "/",
+  "Zero-Sugar Energy Drinks",
+  "Explore five NITRO energy drinks, inspect the lightning artwork on each can and compare prices for your own mix.",
+);
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -31,7 +38,7 @@ export default function Home() {
       <section className="bg-elevated" aria-labelledby="home-story">
         <div className="container-nitro section-y grid items-center gap-8 md:grid-cols-2 md:gap-16">
           <Image data-reveal="cut" src="/hero/Hero%20image.png" alt="Footballer moving the ball across the pitch in black and white"
-            width={884} height={920} sizes="(min-width: 768px) 45vw, 90vw"
+            width={884} height={920} sizes="(min-width: 1440px) 640px, (min-width: 768px) 45vw, 90vw"
             className="aspect-[5/4] w-full object-cover object-bottom" />
           <div data-reveal="lift">
             <h2 id="home-story" className="text-h2">From the pitch to the can</h2>

@@ -1,14 +1,15 @@
 import { RevealGroup } from "@/components/reveal-group";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { Suspense } from "react";
 import { ShopFront, ShopShowcase } from "./_components/shop-front";
 import { MixBuilder } from "./_components/mix-builder";
 import { products } from "@/lib/products";
 
-export const metadata: Metadata = {
-  title: "Shop",
-  description: "Explore the NITRO energy drink lineup.",
-};
+export const metadata = pageMetadata(
+  "/shop",
+  "Shop the NITRO Lineup",
+  "Compare single-can prices for NITRO CNG, Red, Green, Sky and Blue. Build a mixed selection and review your total.",
+);
 
 export default function ShopPage() {
   const mixedTotal = products.reduce((sum, product) => sum + Math.round(product.cost * 100), 0) / 100;

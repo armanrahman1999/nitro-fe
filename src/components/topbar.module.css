@@ -24,3 +24,7 @@
   width: max(48.5%, 22rem);
   justify-content: space-between;
 }
+
+@media (width < 23rem) {
+  .buy { width: 5.5rem; padding-inline: .5rem; }
+}

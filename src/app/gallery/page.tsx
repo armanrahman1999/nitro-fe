@@ -1,14 +1,15 @@
 import { RevealGroup } from "@/components/reveal-group";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { products } from "@/lib/products";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Gallery",
-  description: "See the five cans in the NITRO energy drink lineup.",
-};
+export const metadata = pageMetadata(
+  "/gallery",
+  "Can Artwork Gallery",
+  "See all five NITRO designs up close, zoom in on the bolt and explore the football campaign behind the artwork.",
+);
 
 export default function GalleryPage() {
   return (

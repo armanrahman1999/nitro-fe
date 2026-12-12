@@ -1,14 +1,15 @@
 import { RevealGroup } from "@/components/reveal-group";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
 import { ContactForm } from "./_components/contact-form";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Prepare a NITRO product, retail or event enquiry and find answers about the lineup.",
-};
+export const metadata = pageMetadata(
+  "/contact",
+  "Contact NITRO",
+  "Prepare a NITRO product, retail or event enquiry and find answers about the lineup.",
+);
 
 export default function ContactPage() {
   return (
@@ -21,7 +22,7 @@ export default function ContactPage() {
               alt="Nitro Green energy drink can"
               fill
               sizes="(max-width: 767px) 100vw, 48vw"
-              priority
+              preload
               className={styles.can}
             />
           </div>
@@ -46,7 +47,7 @@ export default function ContactPage() {
           </details>
           <details className="border-b border-line py-2">
             <summary className="cursor-pointer py-3 font-semibold">Can I place an order online?</summary>
-            <p className="pb-4">You can compare prices and build a cart in the <Link href="/shop" className="text-primary underline">shop</Link>. Online checkout is currently unavailable.</p>
+            <p className="pb-4">The <Link href="/shop" className="text-primary underline">shop</Link> lets you build a cart and try a demo checkout. Real orders and payments are unavailable.</p>
           </details>
           <details className="border-b border-line py-2">
             <summary className="cursor-pointer py-3 font-semibold">What should I include about a specific can?</summary>

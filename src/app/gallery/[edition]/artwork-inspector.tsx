@@ -15,7 +15,7 @@ export function ArtworkInspector({ product }: { product: Product }) {
     <div className={styles.workspace} style={{ "--ink": product.accent } as CSSProperties}>
       <figure className={styles.stage} data-detail={detail}>
         <Image src={product.image} alt={detail ? `Lightning bolt detail on ${product.name}` : `${product.name} can`}
-          fill sizes="(max-width: 767px) 95vw, 58vw" className={styles.can} preload />
+          fill sizes="(max-width: 767px) 340px, 540px" className={styles.can} preload />
         <div className={styles.tools} role="group" aria-label="Artwork view">
           <button type="button" aria-pressed={!detail} onClick={() => setDetail(false)}><Scan size={16} aria-hidden="true" />Full can</button>
           <button type="button" aria-pressed={detail} onClick={() => setDetail(true)}><ZoomIn size={16} aria-hidden="true" />Bolt detail</button>

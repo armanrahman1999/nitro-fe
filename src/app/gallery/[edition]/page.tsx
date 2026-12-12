@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
 import { findEdition, products } from "@/lib/products";
+import { pageMetadata } from "@/lib/site";
 import { ArtworkInspector } from "./artwork-inspector";
 import styles from "./inspector.module.css";
 
@@ -13,7 +14,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/gallery/[edition]">): Promise<Metadata> {
   const product = findEdition((await params).edition);
-  return { title: product ? `${product.name} artwork` : "Gallery" };
+  if (!product) return { title: "Gallery", robots: { index: false } };
+  return pageMetadata(`/gallery/${product.id}`, `${product.name} artwork`, product.artwork, product.image);
 }
 
 export default function EditionPage({ params }: PageProps<"/gallery/[edition]">) {
@@ -32,7 +34,7 @@ export default function EditionPage({ params }: PageProps<"/gallery/[edition]">)
   );
 }
 
-async function EditionArtwork({ params }: PageProps<"/gallery/[edition]">) {
+async function EditionArtwork({ params }: Pick<PageProps<"/gallery/[edition]">, "params">) {
   const product = findEdition((await params).edition);
   if (!product) notFound();
   return <ArtworkInspector product={product} />;

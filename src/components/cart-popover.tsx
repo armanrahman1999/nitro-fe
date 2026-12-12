@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import Link from "next/link";
 import { Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { Popover } from "radix-ui";
@@ -8,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/components/cart-provider";
 
 export function CartPopover() {
+  const [receipt, setReceipt] = useState<string | null>(null);
   const {
     items,
     itemCount,
@@ -16,10 +18,16 @@ export function CartPopover() {
     setCartOpen,
     increaseQuantity,
     decreaseQuantity,
+    clearCart,
   } = useCart();
 
+  if (!itemCount && !isCartOpen) return null;
+
   return (
-    <Popover.Root open={isCartOpen} onOpenChange={setCartOpen}>
+    <Popover.Root open={isCartOpen} onOpenChange={(open) => {
+      if (!open) setReceipt(null);
+      setCartOpen(open);
+    }}>
       <Popover.Trigger asChild>
         <Button
           variant="ghost"
@@ -40,13 +48,13 @@ export function CartPopover() {
       <Popover.Portal>
         <Popover.Content
           aria-label="Shopping cart"
-          align="end"
+          align="start"
           sideOffset={8}
           collisionPadding={16}
-          className="z-50 w-[min(22rem,calc(100vw-2rem))] origin-[var(--radix-popover-content-transform-origin)] border bg-popover p-5 text-popover-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95"
+          className="z-50 max-h-[var(--radix-popover-content-available-height)] w-[min(25rem,calc(100vw-2rem))] origin-[var(--radix-popover-content-transform-origin)] overflow-y-auto overscroll-contain border bg-popover p-4 text-popover-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95"
         >
           <div className="mb-5 flex items-center justify-between gap-4">
-            <h2 className="text-xl font-semibold">Your cart</h2>
+            <h2 className="text-xl font-semibold">{receipt ? "Demo order complete" : "Your cart"}</h2>
             <Popover.Close asChild>
               <Button variant="ghost" size="icon-xs" aria-label="Close cart">
                 <X aria-hidden="true" />
@@ -56,7 +64,7 @@ export function CartPopover() {
 
           {items.length === 0 ? (
             <div className="grid gap-4">
-              <p>Your cart is empty.</p>
+              <p role="status">{receipt ?? "Your cart is empty."}</p>
               <Popover.Close asChild>
                 <Link
                   href="/shop"
@@ -74,7 +82,7 @@ export function CartPopover() {
                     key={product.name}
                     className="flex items-center gap-3"
                   >
-                    <div className="relative size-16 shrink-0 bg-surface">
+                    <div className="relative size-10 shrink-0 bg-surface sm:size-14">
                       <Image
                         src={product.image}
                         alt=""
@@ -121,13 +129,16 @@ export function CartPopover() {
               <Button
                 className="mt-4 w-full"
                 type="button"
-                disabled
+                onClick={() => {
+                  setReceipt(`${itemCount} ${itemCount === 1 ? "can" : "cans"} · $${total.toFixed(2)}. This was a demo. No payment or delivery was requested.`);
+                  clearCart();
+                }}
                 aria-describedby="checkout-status"
               >
-                Checkout
+                Confirm demo order
               </Button>
               <p id="checkout-status" className="mt-3 text-sm text-muted-foreground">
-                Demo cart only. Payment setup is not connected.
+                Practice checkout. No payment or delivery.
               </p>
             </>
           )}

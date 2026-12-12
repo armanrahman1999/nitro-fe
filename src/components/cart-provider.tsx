@@ -24,6 +24,7 @@ type CartContextValue = {
   addToCart: (product: Product) => void;
   increaseQuantity: (productName: Product["name"]) => void;
   decreaseQuantity: (productName: Product["name"]) => void;
+  clearCart: () => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -80,6 +81,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       addToCart,
       increaseQuantity,
       decreaseQuantity,
+      clearCart: () => setItems([]),
     }),
     [items, isCartOpen, addToCart, increaseQuantity, decreaseQuantity],
   );

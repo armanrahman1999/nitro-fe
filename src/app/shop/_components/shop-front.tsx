@@ -65,7 +65,7 @@ export function ShopShowcase({ selectedProduct }: { selectedProduct: Product }) 
                 type="button"
                 onClick={buySelectedProduct}
               >
-                Buy now
+                Add to cart
               </button>
               <p className={styles.buyStatus}>
                 Adds this can to your cart.

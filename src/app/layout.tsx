@@ -3,6 +3,7 @@ import { Exo_2, Inter } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Topbar } from "@/components/topbar";
 import { CartProvider } from "@/components/cart-provider";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 import "./motion.css";
 
@@ -20,6 +21,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
+  robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : undefined,
   title: {
     default: "NITRO Energy Drink",
     template: "%s | NITRO",
